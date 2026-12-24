@@ -1,0 +1,22 @@
+# Automatic text file detection
+* text=auto
+
+# Preserve original dataset formatting
+*.tsv -text
+
+# SQL and Docker files
+*.sql text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.sh text eol=lf
+Dockerfile text eol=lf
+
+# Application source files
+*.js text eol=lf
+*.json text eol=lf
+*.hbs text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+
+# Documentation
+*.md text eol=lf

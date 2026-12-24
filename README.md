@@ -101,3 +101,117 @@ requirements.
 | 4 | Country and Segment Analysis | Display the ordered number of supercomputers in each segment for a selected country and publication. |
 | 5 | Rank Range Search | Search for supercomputers within a user-defined ranking range for a selected publication. |
 | 6 | Historical Performance Analysis | Examine changes in the ranking and computational performance of a selected supercomputer across publications. |
+
+## 4. Database Design and Normalization
+
+The database consists of ten entities designed to satisfy Third
+Normal Form (3NF) while preserving historical supercomputer rankings,
+performance measurements, and site classifications.
+
+### 4.1 Physical Entity-Relationship Diagram
+
+```mermaid
+erDiagram
+    continents ||--o{ countries : contains
+    regions ||--o{ countries : classifies
+    countries ||--o{ sites : hosts
+
+    sites ||--o{ site_listings : participates
+    ranking_lists ||--o{ site_listings : includes
+    segments ||--o{ site_listings : classifies
+
+    ranking_lists ||--o{ rankings : contains
+    supercomputers ||--o{ rankings : participates
+    manufacturers ||--o{ rankings : supplies
+    site_listings ||--o{ rankings : hosts
+
+    continents {
+        INT continent_id PK
+        VARCHAR(50) continent_name UK
+    }
+
+    regions {
+        INT region_id PK
+        VARCHAR(100) region_name UK
+    }
+
+    countries {
+        INT country_id PK
+        VARCHAR(100) country_name UK
+        INT continent_id FK
+        INT region_id FK
+    }
+
+    segments {
+        INT segment_id PK
+        VARCHAR(50) segment_name UK
+    }
+
+    manufacturers {
+        INT manufacturer_id PK
+        VARCHAR(100) manufacturer_name UK
+    }
+
+    ranking_lists {
+        INT list_id PK
+        SMALLINT publication_year
+        TINYINT publication_month
+    }
+
+    sites {
+        INT site_id PK
+        INT country_id FK
+    }
+
+    supercomputers {
+        INT system_id PK
+    }
+
+    site_listings {
+        INT list_id PK,FK
+        INT site_id PK,FK
+        VARCHAR(255) site_name
+        INT segment_id FK
+    }
+
+    rankings {
+        INT list_id PK,FK
+        INT system_id PK,FK
+        SMALLINT rank_position
+        INT site_id FK
+        INT manufacturer_id FK
+        VARCHAR(255) computer_description
+        DECIMAL rmax "DECIMAL(18,1)"
+        DECIMAL rpeak "DECIMAL(18,1)"
+        SMALLINT year_appear
+        INT total_cores
+    }
+```
+
+**PK** = Primary Key, **FK** = Foreign Key, **UK** = Unique Key.
+
+### 4.2 Database Entities
+
+| No. | Entity | Type | Description |
+|---:|---|---|---|
+| 1 | `continents` | Reference | Stores continent names. |
+| 2 | `regions` | Reference | Stores geographical region names. |
+| 3 | `countries` | Reference | Stores countries and their geographical classifications. |
+| 4 | `segments` | Reference | Stores standardized usage classifications. |
+| 5 | `manufacturers` | Reference | Stores supercomputer manufacturer names. |
+| 6 | `ranking_lists` | Main | Stores ranking publication identifiers, years, and months. |
+| 7 | `sites` | Main | Stores hosting site identities and locations. |
+| 8 | `supercomputers` | Main | Stores unique supercomputer identities. |
+| 9 | `site_listings` | Junction | Stores site names and segment classifications for each publication. |
+| 10 | `rankings` | Junction | Stores historical rankings, hardware configurations, and performance measurements. |
+
+### 4.3 Normalization and Integrity Constraints
+
+The database design applies the following normalization principles.
+
+- **First Normal Form (1NF):** Each attribute contains an atomic value, and each record is uniquely identifiable.
+- **Second Normal Form (2NF):** Publication information and historical observations are separated to eliminate partial dependencies.
+- **Third Normal Form (3NF):** Geographical information, manufacturers, segments, and historical site classifications are separated to eliminate transitive dependencies.
+
+The two many-to-many relationships are resolved through the
+`site_listings` and `rankings` junction tables.

@@ -7,7 +7,10 @@
             <i class="bi bi-cpu-fill brand-icon"></i>
 
             <span>
-                TOP500 <span class="brand-accent">Explorer</span>
+
+                TOP500
+                <span class="brand-accent">Explorer</span>
+
             </span>
 
         </a>
@@ -25,10 +28,25 @@
 
                 <li class="nav-item">
 
-                    <a class="nav-link active" href="/" aria-current="page">
+                    <a class="nav-link {{#if activeHome}}active{{/if}}" href="/" {{#if activeHome}}aria-current="page"
+                        {{/if}}>
 
                         <i class="bi bi-house-door-fill"></i>
+
                         Home
+
+                    </a>
+
+                </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link {{#if activeRegionalPerformance}}active{{/if}}" href="/regional-performance"
+                        {{#if activeRegionalPerformance}}aria-current="page" {{/if}}>
+
+                        <i class="bi bi-globe2"></i>
+
+                        Regional Performance
 
                     </a>
 
@@ -38,18 +56,8 @@
 
                     <span class="nav-link pending-link" aria-disabled="true">
 
-                        <i class="bi bi-globe2"></i>
-                        Regional Performance
-
-                    </span>
-
-                </li>
-
-                <li class="nav-item">
-
-                    <span class="nav-link pending-link" aria-disabled="true">
-
                         <i class="bi bi-pie-chart-fill"></i>
+
                         Segments
 
                     </span>
@@ -61,6 +69,7 @@
                     <span class="nav-link pending-link" aria-disabled="true">
 
                         <i class="bi bi-buildings-fill"></i>
+
                         Sites
 
                     </span>
@@ -72,6 +81,7 @@
                     <span class="nav-link pending-link" aria-disabled="true">
 
                         <i class="bi bi-geo-alt-fill"></i>
+
                         Countries
 
                     </span>
@@ -83,6 +93,7 @@
                     <span class="nav-link pending-link" aria-disabled="true">
 
                         <i class="bi bi-trophy-fill"></i>
+
                         Rankings
 
                     </span>
@@ -94,6 +105,7 @@
                     <span class="nav-link pending-link" aria-disabled="true">
 
                         <i class="bi bi-clock-history"></i>
+
                         History
 
                     </span>

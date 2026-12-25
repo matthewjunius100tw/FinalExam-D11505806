@@ -1,0 +1,88 @@
+<div id="segment-distribution-page">
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2 class="page-title">
+
+                <i class="bi bi-pie-chart-fill me-2"></i>
+
+                Segment Distribution
+
+            </h2>
+
+            <p class="page-description">
+
+                Explore how ranked supercomputers are
+                distributed across usage segments.
+
+            </p>
+
+        </div>
+
+        <form id="segment-filter-form" class="segment-filter-form" method="GET" action="/segment-distribution"
+            hx-get="/segment-distribution" hx-target="#segment-results" hx-swap="innerHTML" hx-trigger="change, submit"
+            hx-push-url="true" hx-sync="this:replace">
+
+            <div class="segment-filter-select">
+
+                <label for="segmentPublication" class="form-label">
+
+                    <i class="bi bi-calendar3 me-1"></i>
+
+                    Ranking Publication
+
+                </label>
+
+                <select id="segmentPublication" name="list_id" class="form-select">
+
+                    {{#each publications}}
+
+                    <option value="{{listId}}" {{#if selected}}selected{{/if}}>
+
+                        {{label}}
+
+                    </option>
+
+                    {{/each}}
+
+                </select>
+
+            </div>
+
+            <a href="/segment-distribution" class="btn btn-outline-secondary segment-reset-btn"
+                title="Reset to latest publication" aria-label="Reset to latest publication">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+
+            </a>
+
+            <noscript>
+
+                <button type="submit" class="btn btn-primary">
+
+                    Apply
+
+                </button>
+
+            </noscript>
+
+        </form>
+
+    </div>
+
+    <div id="segment-error" class="alert alert-danger d-none" role="alert">
+
+        Unable to retrieve segment distribution.
+        Please try again.
+
+    </div>
+
+    <div id="segment-results">
+
+        {{> segment-distribution-results}}
+
+    </div>
+
+</div>

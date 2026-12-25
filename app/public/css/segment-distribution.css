@@ -1,0 +1,369 @@
+/* Segment Distribution - publication filter */
+
+.segment-filter-form {
+    display: flex;
+    align-items: flex-end;
+
+    gap: 10px;
+}
+
+.segment-filter-select {
+    width: 220px;
+}
+
+.segment-filter-select .form-label {
+    margin-bottom: 5px;
+
+    color: var(--top500-navy);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.segment-filter-select .form-label i {
+    color: var(--top500-blue);
+}
+
+.segment-filter-select .form-select {
+    min-height: 41px;
+
+    font-size: 15px;
+}
+
+.segment-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 41px;
+    height: 41px;
+
+    padding: 0;
+
+    border-color: #ccd7e2;
+    border-radius: 7px;
+
+    background-color: #ffffff;
+
+    color: var(--top500-grey);
+
+    font-size: 18px;
+}
+
+.segment-reset-btn:hover {
+    background-color: #e6edf4;
+    border-color: #b8c8d8;
+
+    color: var(--top500-navy);
+}
+
+/* Summary cards */
+
+#segment-distribution-page .summary-card .card-body {
+    padding: 20px 22px;
+}
+
+#segment-distribution-page .summary-value {
+    overflow-wrap: anywhere;
+}
+
+/* Analytical panels */
+
+#segment-distribution-page .segment-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+#segment-distribution-page .segment-panel .card-body {
+    min-width: 0;
+    min-height: 0;
+}
+
+.segment-chart-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Controlled chart dimensions */
+
+.segment-distribution-chart {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 350px;
+    min-height: 350px;
+    max-height: 350px;
+
+    overflow: hidden;
+    flex: none;
+}
+
+.segment-distribution-chart canvas {
+    position: absolute !important;
+
+    top: 0;
+    left: 0;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100% !important;
+    max-height: 100% !important;
+}
+
+/* Results table header */
+
+.segment-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.segment-result-count {
+    padding: 6px 13px;
+
+    border-radius: 20px;
+
+    background-color: var(--top500-light-blue);
+    color: var(--top500-blue);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+/* Segment results table */
+
+.segment-results-table {
+    min-width: 570px;
+
+    font-size: 14px;
+
+    --bs-table-hover-bg: #eef6fc;
+}
+
+.segment-results-table thead th {
+    padding: 15px 13px;
+
+    color: var(--top500-navy);
+    background-color: var(--table-header);
+
+    font-weight: 600;
+
+    border-bottom: 1px solid var(--border-color);
+
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.segment-results-table thead th:nth-child(3) {
+    color: var(--top500-blue);
+    background-color: #e9f3fc;
+}
+
+.segment-results-table tbody td {
+    padding: 16px 13px;
+
+    color: var(--top500-charcoal);
+
+    border-color: #e9eef3;
+
+    vertical-align: middle;
+}
+
+.segment-results-table .numeric-cell {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.segment-results-table tbody td.segment-count-cell {
+    color: var(--top500-blue);
+    background-color: #f6faff;
+
+    font-weight: 700;
+}
+
+.segment-table-name {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--top500-navy);
+
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.segment-color-dot {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+}
+
+/* Change indicators */
+
+.change-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 54px;
+
+    padding: 4px 8px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.change-badge i {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.change-positive {
+    color: #137553;
+    background-color: #e4f5ec;
+}
+
+.change-negative {
+    color: #b74242;
+    background-color: #fceaea;
+}
+
+.change-neutral {
+    color: #687483;
+    background-color: #edf1f5;
+}
+
+/* Total row */
+
+.segment-results-table tfoot td {
+    padding: 16px 13px;
+
+    color: var(--top500-navy);
+    background-color: #f1f5f9;
+
+    border-top: 2px solid #cfdae5;
+    border-bottom: none;
+
+    font-weight: 700;
+}
+
+/* Table explanation */
+
+.segment-table-footer {
+    margin-top: auto;
+
+    padding: 15px 20px;
+
+    border-top: 1px solid var(--border-color);
+
+    color: var(--muted-text);
+    background-color: #ffffff;
+
+    font-size: 13px;
+}
+
+.segment-table-footer i {
+    color: var(--top500-blue);
+}
+
+/* Empty results */
+
+.segment-empty-state .card-body {
+    padding: 64px 24px;
+
+    text-align: center;
+}
+
+.segment-empty-state .card-body>i {
+    display: inline-block;
+
+    margin-bottom: 16px;
+
+    font-size: 42px;
+    color: var(--top500-blue);
+}
+
+.segment-empty-state h3 {
+    margin-bottom: 10px;
+
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.segment-empty-state p {
+    margin-bottom: 20px;
+
+    color: var(--top500-grey);
+}
+
+/* Responsive layout */
+
+@media (max-width: 1199px) {
+    .segment-distribution-chart {
+        height: 330px;
+        min-height: 330px;
+        max-height: 330px;
+    }
+}
+
+@media (max-width: 767px) {
+    .segment-filter-form {
+        width: 100%;
+    }
+
+    .segment-filter-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .segment-reset-btn {
+        flex-shrink: 0;
+    }
+
+    .segment-results-table thead th,
+    .segment-results-table tbody td,
+    .segment-results-table tfoot td {
+        padding: 13px 12px;
+    }
+
+    .segment-distribution-chart {
+        height: 310px;
+        min-height: 310px;
+        max-height: 310px;
+    }
+}
+
+@media (max-width: 480px) {
+    .segment-distribution-chart {
+        height: 290px;
+        min-height: 290px;
+        max-height: 290px;
+    }
+
+    .segment-table-footer {
+        font-size: 12px;
+    }
+}

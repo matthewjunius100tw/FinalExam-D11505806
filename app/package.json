@@ -1,0 +1,25 @@
+{
+  "name": "top500-explorer",
+  "version": "1.0.0",
+  "description": "TOP500 Supercomputer Analytics - Software Engineering Final Examination",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon --legacy-watch app.js"
+  },
+  "keywords": [],
+  "author": "Ambrosius Matthew Junius Reynaldo",
+  "private": true,
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "chart.js": "^4.4.7",
+    "express": "^5.3.0",
+    "express-handlebars": "^8.0.7",
+    "htmx.org": "^2.0.11",
+    "mysql2": "^3.27.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

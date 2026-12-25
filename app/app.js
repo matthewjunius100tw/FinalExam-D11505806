@@ -4,7 +4,9 @@ const { engine } = require("express-handlebars");
 
 const pool = require("./config/database");
 
-const homeRoutes = require("./routes/homeRoutes");
+const homeRoutes = require(
+    "./routes/homeRoutes"
+);
 
 const regionalPerformanceRoutes = require(
     "./routes/regionalPerformanceRoutes"
@@ -12,6 +14,10 @@ const regionalPerformanceRoutes = require(
 
 const segmentDistributionRoutes = require(
     "./routes/segmentDistributionRoutes"
+);
+
+const siteDirectoryRoutes = require(
+    "./routes/siteDirectoryRoutes"
 );
 
 const app = express();
@@ -103,15 +109,20 @@ app.use(
 
 // Navigation state
 app.use((req, res, next) => {
-    res.locals.activeHome = req.path === "/";
+    const currentPath =
+        req.path.replace(/\/+$/, "") || "/";
+
+    res.locals.activeHome =
+        currentPath === "/";
 
     res.locals.activeRegionalPerformance =
-        req.path === "/regional-performance" ||
-        req.path === "/regional-performance/";
+        currentPath === "/regional-performance";
 
     res.locals.activeSegmentDistribution =
-        req.path === "/segment-distribution" ||
-        req.path === "/segment-distribution/";
+        currentPath === "/segment-distribution";
+
+    res.locals.activeSiteDirectory =
+        currentPath === "/site-directory";
 
     next();
 });
@@ -127,6 +138,11 @@ app.use(
 app.use(
     "/segment-distribution",
     segmentDistributionRoutes
+);
+
+app.use(
+    "/site-directory",
+    siteDirectoryRoutes
 );
 
 // Application health

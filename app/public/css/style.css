@@ -1,0 +1,887 @@
+/* Global color palette */
+
+:root {
+    --top500-navy: #102a43;
+    --top500-blue: #1769aa;
+    --top500-light-blue: #dceeff;
+    --top500-cyan: #00aeef;
+    --top500-charcoal: #252a30;
+    --top500-grey: #555e68;
+    --top500-light-grey: #edf1f5;
+    --top500-white: #ffffff;
+
+    --navbar-background: #0a1d2c;
+    --navbar-text: #c4d5e4;
+    --navbar-active: #53c5ff;
+
+    --border-color: #dce5ed;
+    --muted-text: #6c7885;
+    --table-header: #f4f7fa;
+}
+
+/* Base layout */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    font-family: Aptos, "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+
+    color: var(--top500-charcoal);
+    background-color: var(--top500-light-grey);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--top500-navy);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Navigation */
+
+.workspace-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+
+    min-height: 68px;
+    padding: 8px 0;
+
+    background-color: var(--navbar-background);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.workspace-navbar-inner {
+    padding-left: 28px;
+    padding-right: 28px;
+}
+
+.workspace-brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    gap: 10px;
+    margin-right: 32px;
+    padding: 0;
+
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+
+    color: var(--top500-white);
+}
+
+.workspace-brand:hover,
+.workspace-brand:focus {
+    color: var(--top500-white);
+}
+
+.brand-icon {
+    font-size: 29px;
+    color: var(--navbar-active);
+}
+
+.brand-accent {
+    color: var(--navbar-active);
+}
+
+.workspace-menu {
+    gap: 3px;
+}
+
+.workspace-navbar .workspace-menu .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 10px 12px;
+
+    color: var(--navbar-text);
+    font-size: 15px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    border-radius: 5px;
+
+    transition:
+        color 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.workspace-navbar .workspace-menu a.nav-link:hover {
+    color: var(--top500-white);
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.workspace-navbar .workspace-menu .nav-link.active {
+    color: var(--navbar-active);
+    background-color: rgba(83, 197, 255, 0.09);
+}
+
+.workspace-navbar .nav-link i {
+    font-size: 15px;
+}
+
+.pending-link {
+    cursor: default;
+    opacity: 0.85;
+}
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* Main workspace */
+
+.workspace-content {
+    width: 100%;
+    max-width: 1680px;
+    margin: 0 auto;
+
+    padding: 30px 4% 36px;
+
+    flex: 1;
+}
+
+/* Page heading */
+
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-title {
+    display: flex;
+    align-items: center;
+
+    margin: 0 0 5px;
+
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.45px;
+}
+
+.page-title i {
+    color: var(--top500-blue);
+    font-size: 27px;
+}
+
+.page-description {
+    color: var(--top500-grey);
+    font-size: 15px;
+
+    margin: 0;
+}
+
+/* Publication filter */
+
+.publication-form {
+    width: 220px;
+}
+
+.publication-form .form-label {
+    margin-bottom: 5px;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--top500-navy);
+}
+
+.form-select,
+.form-control {
+    min-height: 40px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    border: 1px solid #ccd7e2;
+    border-radius: 7px;
+
+    color: var(--top500-charcoal);
+}
+
+.form-select:focus,
+.form-control:focus {
+    border-color: var(--top500-blue);
+
+    box-shadow:
+        0 0 0 3px rgba(23, 105, 170, 0.12);
+}
+
+/* Buttons */
+
+.btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    border-radius: 6px;
+}
+
+.btn-primary {
+    background-color: var(--top500-blue);
+    border-color: var(--top500-blue);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #10568e;
+    border-color: #10568e;
+}
+
+.btn-outline-primary {
+    color: var(--top500-blue);
+    border-color: var(--top500-blue);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--top500-blue);
+    border-color: var(--top500-blue);
+}
+
+/* General cards */
+
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    background-color: var(--top500-white);
+
+    box-shadow: 0 2px 5px rgba(16, 42, 67, 0.045);
+}
+
+/* Dashboard summary cards */
+
+.summary-card .card-body {
+    padding: 19px 20px;
+}
+
+.summary-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+    margin-bottom: 8px;
+
+    color: var(--top500-grey);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.summary-heading i {
+    display: flex;
+    align-items: center;
+
+    font-size: 26px;
+    color: var(--top500-blue);
+}
+
+.summary-value {
+    color: var(--top500-navy);
+
+    font-size: clamp(24px, 2vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    line-height: 1.25;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-unit {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+
+    color: var(--top500-grey);
+}
+
+.summary-caption {
+    margin-top: 5px;
+
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+/* Dashboard analytical panels */
+
+.dashboard-panel {
+    overflow: hidden;
+}
+
+.dashboard-panel .card-header {
+    padding: 17px 20px;
+
+    background-color: var(--top500-white);
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-panel .card-header h3 {
+    display: flex;
+    align-items: center;
+
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.dashboard-panel .card-header h3 i {
+    color: var(--top500-blue);
+    font-size: 17px;
+}
+
+.panel-description {
+    margin-top: 4px;
+
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+.dashboard-panel .card-body {
+    padding: 20px;
+}
+
+/* Charts */
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.performance-chart {
+    height: 310px;
+}
+
+.country-chart-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.country-chart {
+    min-height: 370px;
+    height: 100%;
+    flex: 1;
+}
+
+/* Segment distribution */
+
+.segment-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 22px;
+}
+
+.segment-chart-wrapper {
+    width: 46%;
+    min-width: 0;
+}
+
+.segment-chart {
+    max-width: 245px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.doughnut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    pointer-events: none;
+}
+
+.doughnut-center strong {
+    font-size: 27px;
+    line-height: 1.15;
+    font-weight: 700;
+
+    color: var(--top500-navy);
+}
+
+.doughnut-center span {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+.segment-legend {
+    flex: 1;
+    min-width: 0;
+}
+
+.segment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 8px;
+    padding: 10px 0;
+
+    border-bottom: 1px solid #edf1f5;
+
+    font-size: 14px;
+}
+
+.segment-item:last-child {
+    border-bottom: none;
+}
+
+.segment-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    display: inline-block;
+
+    width: 10px;
+    height: 10px;
+
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.segment-numbers {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.segment-numbers strong {
+    font-weight: 600;
+    color: var(--top500-navy);
+}
+
+.segment-numbers span {
+    width: 48px;
+
+    text-align: right;
+    color: var(--muted-text);
+
+    font-size: 13px;
+}
+
+/* Dashboard tables */
+
+.dashboard-table {
+    font-size: 14px;
+
+    --bs-table-hover-bg: #eef6fc;
+}
+
+.dashboard-table thead th {
+    padding: 13px 16px;
+
+    background-color: var(--table-header);
+
+    color: var(--top500-navy);
+    font-weight: 600;
+
+    border-bottom: 1px solid var(--border-color);
+
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.dashboard-table tbody td {
+    padding: 12px 16px;
+
+    color: var(--top500-charcoal);
+    border-color: #e9eef3;
+}
+
+.dashboard-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.rank-number {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-width: 30px;
+
+    color: var(--top500-navy);
+    font-weight: 600;
+}
+
+.system-id {
+    color: var(--top500-blue);
+    font-weight: 600;
+}
+
+.numeric-cell {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Footer */
+
+.workspace-footer {
+    background-color: var(--top500-white);
+    border-top: 1px solid var(--border-color);
+
+    color: var(--top500-grey);
+    font-size: 13px;
+}
+
+.footer-container {
+    max-width: 1680px;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    padding: 18px 4%;
+}
+
+.footer-left strong {
+    color: var(--top500-navy);
+}
+
+.footer-separator {
+    margin: 0 8px;
+    color: #bac6d1;
+}
+
+/* Responsive layout */
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .workspace-navbar-inner {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .workspace-brand {
+        margin-right: 18px;
+        font-size: 20px;
+    }
+
+    .workspace-navbar .workspace-menu .nav-link {
+        padding: 10px 8px;
+        font-size: 14px;
+    }
+
+    .workspace-content {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .summary-card .card-body {
+        padding: 16px;
+    }
+
+    .segment-body {
+        gap: 14px;
+    }
+
+    .segment-numbers {
+        gap: 5px;
+    }
+}
+
+@media (max-width: 1199px) {
+    .workspace-menu {
+        padding-top: 15px;
+        padding-bottom: 8px;
+    }
+
+    .workspace-navbar .workspace-menu .nav-link {
+        padding: 11px 12px;
+    }
+
+    .segment-body {
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .segment-chart-wrapper {
+        width: 100%;
+        max-width: 215px;
+    }
+
+    .segment-legend {
+        width: 100%;
+    }
+}
+
+@media (max-width: 991px) {
+    .workspace-content {
+        padding: 24px 3%;
+    }
+
+    .segment-body {
+        flex-direction: row;
+        gap: 28px;
+    }
+
+    .segment-chart-wrapper {
+        width: 45%;
+        max-width: 250px;
+    }
+
+    .country-chart {
+        height: 370px;
+    }
+}
+
+@media (max-width: 576px) {
+    .workspace-navbar {
+        min-height: 62px;
+    }
+
+    .workspace-navbar-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .workspace-brand {
+        margin-right: 8px;
+        font-size: 19px;
+    }
+
+    .brand-icon {
+        font-size: 25px;
+    }
+
+    .workspace-content {
+        padding: 20px 14px;
+    }
+
+    .page-title {
+        font-size: 25px;
+    }
+
+    .page-description {
+        font-size: 14px;
+    }
+
+    .publication-form {
+        width: 100%;
+    }
+
+    .summary-value {
+        font-size: 28px;
+    }
+
+    .dashboard-panel .card-body {
+        padding: 16px;
+    }
+
+    .dashboard-panel .card-header {
+        padding: 16px;
+    }
+
+    .dashboard-panel .card-header h3 {
+        font-size: 17px;
+    }
+
+    .performance-chart {
+        height: 270px;
+    }
+
+    .segment-body {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .segment-chart-wrapper {
+        width: 100%;
+        max-width: 220px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+        justify-content: center;
+
+        text-align: center;
+        padding: 16px;
+    }
+}
+
+/* Dashboard chart sizing */
+
+.dashboard-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.dashboard-panel .card-body {
+    min-width: 0;
+    min-height: 0;
+}
+
+.chart-container {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+.chart-container canvas {
+    position: absolute !important;
+
+    top: 0;
+    left: 0;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100% !important;
+    max-height: 100% !important;
+}
+
+/* Global Performance Trend */
+
+.performance-chart {
+    position: relative;
+
+    height: 310px;
+    min-height: 310px;
+    max-height: 310px;
+
+    flex: none;
+}
+
+/* Segment Distribution */
+
+.segment-chart-wrapper {
+    position: relative;
+
+    width: 46%;
+    min-width: 0;
+
+    flex-shrink: 0;
+}
+
+.segment-chart {
+    position: relative;
+
+    width: 100%;
+    max-width: 245px;
+
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    margin: 0 auto;
+    flex: none;
+}
+
+.doughnut-center {
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Leading Countries */
+
+.country-chart-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 0;
+    min-width: 0;
+}
+
+.country-chart {
+    position: relative;
+
+    width: 100%;
+
+    height: 430px;
+    min-height: 430px;
+    max-height: 430px;
+
+    flex: none;
+}
+
+/* Responsive chart sizing */
+
+@media (max-width: 1199px) {
+    .segment-chart-wrapper {
+        width: 100%;
+        max-width: 215px;
+    }
+}
+
+@media (max-width: 991px) {
+    .segment-chart-wrapper {
+        width: 45%;
+        max-width: 250px;
+    }
+
+    .country-chart {
+        height: 370px;
+        min-height: 370px;
+        max-height: 370px;
+    }
+}
+
+@media (max-width: 576px) {
+    .performance-chart {
+        height: 260px;
+        min-height: 260px;
+        max-height: 260px;
+    }
+
+    .segment-chart-wrapper {
+        width: 100%;
+        max-width: 220px;
+    }
+
+    .country-chart {
+        height: 340px;
+        min-height: 340px;
+        max-height: 340px;
+    }
+}

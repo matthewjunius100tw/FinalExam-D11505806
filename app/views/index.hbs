@@ -1,0 +1,65 @@
+<div id="dashboard-page">
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2 class="page-title">
+
+                <i class="bi bi-speedometer2 me-2"></i>
+                Dashboard
+
+            </h2>
+
+            <p class="page-description">
+
+                Global supercomputer performance and
+                distribution overview.
+
+            </p>
+
+        </div>
+
+        <form class="publication-form" method="GET" action="/" hx-get="/" hx-trigger="change"
+            hx-target="#dashboard-content" hx-swap="innerHTML" hx-push-url="true" hx-sync="this:replace">
+
+            <label for="publicationSelect" class="form-label">
+
+                <i class="bi bi-calendar3 me-1"></i>
+                Ranking Publication
+
+            </label>
+
+            <select id="publicationSelect" name="list_id" class="form-select">
+
+                {{#each publications}}
+
+                <option value="{{listId}}" {{#if selected}}selected{{/if}}>
+
+                    {{label}}
+
+                </option>
+
+                {{/each}}
+
+            </select>
+
+            <noscript>
+                <button type="submit" class="btn btn-primary mt-2">
+
+                    Apply
+
+                </button>
+            </noscript>
+
+        </form>
+
+    </div>
+
+    <div id="dashboard-content">
+
+        {{> dashboard-content}}
+
+    </div>
+
+</div>

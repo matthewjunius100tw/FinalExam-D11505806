@@ -1,0 +1,171 @@
+<div id="regional-performance-page">
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2 class="page-title">
+
+                <i class="bi bi-globe2 me-2"></i>
+
+                Regional Performance
+
+            </h2>
+
+            <p class="page-description">
+
+                Compare average supercomputer performance
+                across geographical regions and ranking publications.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <section class="card regional-filter-card mb-4">
+
+        <div class="card-body">
+
+            <form id="regional-filter-form" method="GET" action="/regional-performance" hx-get="/regional-performance"
+                hx-target="#regional-results" hx-swap="innerHTML" hx-push-url="true" hx-trigger="change, submit"
+                hx-sync="this:replace">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-12 col-md-4 col-xl-3">
+
+                        <label for="regionalPublication" class="form-label">
+
+                            <i class="bi bi-calendar3 me-1"></i>
+
+                            Ranking Publication
+
+                        </label>
+
+                        <select id="regionalPublication" name="list_id" class="form-select">
+
+                            <option value="all" {{#if allPublications}}selected{{/if}}>
+
+                                All Publications
+
+                            </option>
+
+                            {{#each publications}}
+
+                            <option value="{{listId}}" {{#if selected}}selected{{/if}}>
+
+                                {{label}}
+
+                            </option>
+
+                            {{/each}}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-12 col-md-4 col-xl-4">
+
+                        <label for="regionalRegion" class="form-label">
+
+                            <i class="bi bi-globe2 me-1"></i>
+
+                            Region
+
+                        </label>
+
+                        <select id="regionalRegion" name="region_id" class="form-select">
+
+                            <option value="all" {{#if allRegions}}selected{{/if}}>
+
+                                All Regions
+
+                            </option>
+
+                            {{#each regionOptions}}
+
+                            <option value="{{regionId}}" {{#if selected}}selected{{/if}}>
+
+                                {{name}}
+
+                            </option>
+
+                            {{/each}}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-12 col-md-4 col-xl-3">
+
+                        <label for="regionalSort" class="form-label">
+
+                            <i class="bi bi-sort-down me-1"></i>
+
+                            Average Rmax
+
+                        </label>
+
+                        <select id="regionalSort" name="sort" class="form-select">
+
+                            <option value="desc" {{#if sortDescending}}selected{{/if}}>
+
+                                Highest to Lowest
+
+                            </option>
+
+                            <option value="asc" {{#if sortAscending}}selected{{/if}}>
+
+                                Lowest to Highest
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-12 col-xl-2">
+
+                        <a href="/regional-performance" class="btn btn-outline-secondary regional-reset-btn">
+
+                            <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                            Reset
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <noscript>
+
+                    <button type="submit" class="btn btn-primary mt-3">
+
+                        Apply Filters
+
+                    </button>
+
+                </noscript>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <div id="regional-error" class="alert alert-danger d-none" role="alert">
+
+        Unable to retrieve regional performance data.
+        Please try again.
+
+    </div>
+
+    <div id="regional-results">
+
+        {{> regional-performance-results}}
+
+    </div>
+
+</div>

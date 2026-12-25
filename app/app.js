@@ -3,7 +3,12 @@ const path = require("path");
 const { engine } = require("express-handlebars");
 
 const pool = require("./config/database");
+
 const homeRoutes = require("./routes/homeRoutes");
+
+const regionalPerformanceRoutes = require(
+    "./routes/regionalPerformanceRoutes"
+);
 
 const app = express();
 
@@ -31,7 +36,11 @@ app.engine(
 );
 
 app.set("view engine", "hbs");
-app.set("views", path.join(__dirname, "views"));
+
+app.set(
+    "views",
+    path.join(__dirname, "views")
+);
 
 // Request parsing
 app.use(express.urlencoded({ extended: true }));
@@ -39,14 +48,19 @@ app.use(express.json());
 
 // Application static files
 app.use(
-    express.static(path.join(__dirname, "public"))
+    express.static(
+        path.join(__dirname, "public")
+    )
 );
 
 // Bootstrap
 app.use(
     "/vendor/bootstrap",
     express.static(
-        path.join(__dirname, "node_modules/bootstrap/dist")
+        path.join(
+            __dirname,
+            "node_modules/bootstrap/dist"
+        )
     )
 );
 
@@ -54,7 +68,10 @@ app.use(
 app.use(
     "/vendor/bootstrap-icons",
     express.static(
-        path.join(__dirname, "node_modules/bootstrap-icons/font")
+        path.join(
+            __dirname,
+            "node_modules/bootstrap-icons/font"
+        )
     )
 );
 
@@ -62,7 +79,10 @@ app.use(
 app.use(
     "/vendor/htmx",
     express.static(
-        path.join(__dirname, "node_modules/htmx.org/dist")
+        path.join(
+            __dirname,
+            "node_modules/htmx.org/dist"
+        )
     )
 );
 
@@ -70,12 +90,31 @@ app.use(
 app.use(
     "/vendor/chartjs",
     express.static(
-        path.join(__dirname, "node_modules/chart.js/dist")
+        path.join(
+            __dirname,
+            "node_modules/chart.js/dist"
+        )
     )
 );
 
+// Navigation state
+app.use((req, res, next) => {
+    res.locals.activeHome = req.path === "/";
+
+    res.locals.activeRegionalPerformance =
+        req.path === "/regional-performance" ||
+        req.path === "/regional-performance/";
+
+    next();
+});
+
 // Application routes
 app.use("/", homeRoutes);
+
+app.use(
+    "/regional-performance",
+    regionalPerformanceRoutes
+);
 
 // Application health
 app.get("/health", async (req, res) => {
@@ -116,22 +155,31 @@ app.use((error, req, res, next) => {
 });
 
 // Start server
-const server = app.listen(PORT, "0.0.0.0", async () => {
-    console.log("-----------------------------------");
-    console.log("TOP500 Explorer");
-    console.log(`Website: http://localhost:${PORT}`);
+const server = app.listen(
+    PORT,
+    "0.0.0.0",
+    async () => {
+        console.log("-----------------------------------");
+        console.log("TOP500 Explorer");
+        console.log(`Website: http://localhost:${PORT}`);
 
-    try {
-        await pool.query("SELECT 1");
+        try {
+            await pool.query("SELECT 1");
 
-        console.log("MySQL connection successful.");
+            console.log(
+                "MySQL connection successful."
+            );
 
-    } catch (error) {
-        console.error("MySQL connection failed:", error.message);
+        } catch (error) {
+            console.error(
+                "MySQL connection failed:",
+                error.message
+            );
+        }
+
+        console.log("-----------------------------------");
     }
-
-    console.log("-----------------------------------");
-});
+);
 
 // Close database connections during shutdown
 function shutdown() {

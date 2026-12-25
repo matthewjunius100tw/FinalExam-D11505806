@@ -1,0 +1,326 @@
+{{#if hasResults}}
+
+<!-- Regional performance charts -->
+
+<div class="row g-4 mb-4">
+
+    <div class="{{#if showTrend}}col-xl-6{{else}}col-12{{/if}}">
+
+        <section class="card dashboard-panel h-100">
+
+            <div class="card-header">
+
+                <h3>
+
+                    <i class="bi bi-bar-chart-fill me-2"></i>
+
+                    Regional Average Rmax
+
+                </h3>
+
+                <div class="panel-description">
+
+                    {{comparisonPublication}}
+
+                    {{#if allPublications}}
+                    · Latest matching publication
+                    {{/if}}
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="regional-chart-container regional-comparison-chart">
+
+                    <canvas id="regionalComparisonChart" data-chart="{{comparisonChart}}" role="img"
+                        aria-label="Average Rmax by geographical region">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    {{#if showTrend}}
+
+    <div class="col-xl-6">
+
+        <section class="card dashboard-panel h-100">
+
+            <div class="card-header">
+
+                <h3>
+
+                    <i class="bi bi-graph-up-arrow me-2"></i>
+
+                    Historical Performance Trend
+
+                </h3>
+
+                <div class="panel-description">
+
+                    Average Rmax across ranking publications
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="regional-chart-container regional-trend-chart">
+
+                    <canvas id="regionalTrendChart" data-chart="{{trendChart}}" role="img"
+                        aria-label="Historical regional average Rmax">
+                    </canvas>
+
+                </div>
+
+                <div class="regional-chart-note">
+
+                    Gaps indicate publications with no ranked
+                    systems in the corresponding region.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    {{/if}}
+
+</div>
+
+<!-- Regional performance table -->
+
+<section class="card dashboard-panel regional-results-card">
+
+    <div class="card-header regional-table-header">
+
+        <div>
+
+            <h3>
+
+                <i class="bi bi-table me-2"></i>
+
+                Regional Performance Results
+
+            </h3>
+
+            <div class="panel-description">
+
+                {{publicationLabel}} · {{regionLabel}}
+
+            </div>
+
+        </div>
+
+        <div class="regional-result-count">
+
+            {{summary.totalRecords}} results
+
+        </div>
+
+    </div>
+
+    <div class="regional-summary-strip">
+
+        <div>
+
+            <i class="bi bi-calendar3"></i>
+
+            <span>Publications</span>
+
+            <strong>{{summary.totalPublications}}</strong>
+
+        </div>
+
+        <div>
+
+            <i class="bi bi-globe2"></i>
+
+            <span>Regions</span>
+
+            <strong>{{summary.totalRegions}}</strong>
+
+        </div>
+
+        <div>
+
+            <i class="bi bi-pc-display"></i>
+
+            <span>Ranking Records</span>
+
+            <strong>{{summary.totalSystems}}</strong>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive regional-table-wrapper">
+
+        <table class="table table-hover align-middle regional-table mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th class="text-center">No.</th>
+
+                    <th>Publication</th>
+
+                    <th>Region</th>
+
+                    <th class="text-end">
+                        Systems
+                    </th>
+
+                    <th class="text-end average-column">
+
+                        Average Rmax
+
+                        {{#if sortDescending}}
+
+                        <i class="bi bi-sort-down"></i>
+
+                        {{else}}
+
+                        <i class="bi bi-sort-up"></i>
+
+                        {{/if}}
+
+                        <span class="table-unit">
+                            TFlop/s
+                        </span>
+
+                    </th>
+
+                    <th class="text-end">
+
+                        Minimum Rmax
+
+                        <span class="table-unit">
+                            TFlop/s
+                        </span>
+
+                    </th>
+
+                    <th class="text-end">
+
+                        Maximum Rmax
+
+                        <span class="table-unit">
+                            TFlop/s
+                        </span>
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {{#each tableRows}}
+
+                <tr class="{{#if newPublication}}publication-start{{/if}}">
+
+                    <td class="text-center">
+
+                        {{position}}
+
+                    </td>
+
+                    <td class="regional-publication">
+
+                        {{publication}}
+
+                    </td>
+
+                    <td class="regional-name">
+
+                        {{regionName}}
+
+                    </td>
+
+                    <td class="text-end numeric-cell">
+
+                        {{totalSystems}}
+
+                    </td>
+
+                    <td class="text-end numeric-cell regional-average">
+
+                        {{averageRmax}}
+
+                    </td>
+
+                    <td class="text-end numeric-cell">
+
+                        {{minimumRmax}}
+
+                    </td>
+
+                    <td class="text-end numeric-cell">
+
+                        {{maximumRmax}}
+
+                    </td>
+
+                </tr>
+
+                {{/each}}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="regional-table-footer">
+
+        <i class="bi bi-info-circle me-1"></i>
+
+        Average Rmax is calculated from the measured performance
+        of all ranked systems within each region and publication.
+
+    </div>
+
+</section>
+
+{{else}}
+
+<section class="card regional-empty-state">
+
+    <div class="card-body">
+
+        <i class="bi bi-search"></i>
+
+        <h3>No matching records</h3>
+
+        <p>
+
+            No supercomputers were recorded in the selected
+            region and ranking publication.
+
+        </p>
+
+        <a href="/regional-performance" class="btn btn-primary">
+
+            <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+            Reset Filters
+
+        </a>
+
+    </div>
+
+</section>
+
+{{/if}}

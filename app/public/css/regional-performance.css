@@ -1,0 +1,374 @@
+/* Regional Performance - filter panel */
+
+.regional-filter-card .card-body {
+    padding: 20px;
+}
+
+.regional-filter-card .form-label {
+    margin-bottom: 7px;
+
+    color: var(--top500-navy);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.regional-filter-card .form-label i {
+    color: var(--top500-blue);
+}
+
+.regional-filter-card .form-select {
+    width: 100%;
+    min-height: 41px;
+
+    font-size: 15px;
+}
+
+.regional-reset-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 41px;
+
+    border-color: #c7d2df;
+    background-color: #ffffff;
+
+    color: var(--top500-grey);
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.regional-reset-btn:hover {
+    background-color: #e6edf4;
+    border-color: #b8c8d8;
+
+    color: var(--top500-navy);
+}
+
+/* Regional charts */
+
+#regional-performance-page .dashboard-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+#regional-performance-page .dashboard-panel .card-body {
+    min-width: 0;
+    min-height: 0;
+}
+
+.regional-chart-container {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 370px;
+    min-height: 370px;
+    max-height: 370px;
+
+    overflow: hidden;
+    flex: none;
+}
+
+.regional-chart-container canvas {
+    position: absolute !important;
+
+    top: 0;
+    left: 0;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: 100% !important;
+    max-height: 100% !important;
+}
+
+.regional-chart-note {
+    margin-top: 10px;
+
+    color: var(--muted-text);
+
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Results header */
+
+.regional-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.regional-result-count {
+    padding: 6px 13px;
+
+    border-radius: 20px;
+
+    color: var(--top500-blue);
+    background-color: var(--top500-light-blue);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Summary information */
+
+.regional-summary-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px 32px;
+
+    padding: 14px 20px;
+
+    border-bottom: 1px solid var(--border-color);
+
+    background-color: #ffffff;
+
+    font-size: 14px;
+}
+
+.regional-summary-strip>div {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+}
+
+.regional-summary-strip i {
+    color: var(--top500-blue);
+}
+
+.regional-summary-strip span {
+    color: var(--top500-grey);
+}
+
+.regional-summary-strip strong {
+    color: var(--top500-navy);
+
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Regional performance table */
+
+.regional-table-wrapper {
+    max-height: 650px;
+
+    overflow: auto;
+}
+
+.regional-table {
+    min-width: 1000px;
+
+    font-size: 14px;
+
+    --bs-table-hover-bg: #eef6fc;
+}
+
+.regional-table thead th {
+    position: sticky;
+
+    top: 0;
+    z-index: 2;
+
+    padding: 13px 16px;
+
+    background-color: var(--table-header);
+
+    border-bottom: 1px solid var(--border-color);
+
+    color: var(--top500-navy);
+
+    font-weight: 600;
+    vertical-align: middle;
+
+    white-space: nowrap;
+}
+
+.regional-table thead .average-column {
+    color: var(--top500-blue);
+
+    background-color: #e9f3fc;
+}
+
+.regional-table .table-unit {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 12px;
+    font-weight: 400;
+
+    color: var(--muted-text);
+}
+
+.regional-table tbody td {
+    padding: 13px 16px;
+
+    border-color: #e9eef3;
+
+    color: var(--top500-charcoal);
+}
+
+.regional-table tbody tr.publication-start:not(:first-child) td {
+    border-top: 2px solid #bdcddd;
+}
+
+.regional-table tbody td.regional-publication {
+    color: var(--top500-navy);
+
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.regional-table tbody td.regional-name {
+    min-width: 235px;
+}
+
+.regional-table tbody td.numeric-cell {
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+.regional-table tbody td.regional-average {
+    font-weight: 700;
+    color: var(--top500-blue);
+
+    background-color: #f6faff;
+}
+
+.regional-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Table footer */
+
+.regional-table-footer {
+    padding: 15px 20px;
+
+    border-top: 1px solid var(--border-color);
+
+    background-color: #ffffff;
+
+    font-size: 13px;
+    color: var(--muted-text);
+}
+
+.regional-table-footer i {
+    color: var(--top500-blue);
+}
+
+/* Empty results */
+
+.regional-empty-state .card-body {
+    padding: 64px 24px;
+
+    text-align: center;
+}
+
+.regional-empty-state .card-body>i {
+    display: inline-block;
+
+    margin-bottom: 16px;
+
+    font-size: 42px;
+    color: var(--top500-blue);
+}
+
+.regional-empty-state h3 {
+    font-size: 22px;
+    font-weight: 600;
+
+    margin-bottom: 10px;
+}
+
+.regional-empty-state p {
+    color: var(--top500-grey);
+
+    margin-bottom: 20px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1199px) {
+    .regional-reset-btn {
+        width: auto;
+        min-width: 140px;
+    }
+
+    .regional-chart-container {
+        height: 360px;
+        min-height: 360px;
+        max-height: 360px;
+    }
+}
+
+@media (max-width: 767px) {
+    .regional-filter-card .card-body {
+        padding: 16px;
+    }
+
+    .regional-reset-btn {
+        width: 100%;
+    }
+
+    .regional-summary-strip {
+        gap: 12px 20px;
+
+        padding: 14px 16px;
+    }
+
+    .regional-table-wrapper {
+        max-height: 550px;
+    }
+
+    .regional-chart-container {
+        height: 340px;
+        min-height: 340px;
+        max-height: 340px;
+    }
+
+    .regional-table thead th,
+    .regional-table tbody td {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .regional-comparison-chart {
+        height: 390px;
+        min-height: 390px;
+        max-height: 390px;
+    }
+
+    .regional-trend-chart {
+        height: 380px;
+        min-height: 380px;
+        max-height: 380px;
+    }
+
+    .regional-summary-strip {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .regional-table-footer {
+        font-size: 12px;
+    }
+}

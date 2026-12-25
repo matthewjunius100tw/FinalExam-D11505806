@@ -10,6 +10,10 @@ const regionalPerformanceRoutes = require(
     "./routes/regionalPerformanceRoutes"
 );
 
+const segmentDistributionRoutes = require(
+    "./routes/segmentDistributionRoutes"
+);
+
 const app = express();
 
 const PORT = Number(process.env.PORT || 3000);
@@ -105,6 +109,10 @@ app.use((req, res, next) => {
         req.path === "/regional-performance" ||
         req.path === "/regional-performance/";
 
+    res.locals.activeSegmentDistribution =
+        req.path === "/segment-distribution" ||
+        req.path === "/segment-distribution/";
+
     next();
 });
 
@@ -114,6 +122,11 @@ app.use("/", homeRoutes);
 app.use(
     "/regional-performance",
     regionalPerformanceRoutes
+);
+
+app.use(
+    "/segment-distribution",
+    segmentDistributionRoutes
 );
 
 // Application health

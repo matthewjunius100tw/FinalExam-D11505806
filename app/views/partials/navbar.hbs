@@ -54,13 +54,14 @@
 
                 <li class="nav-item">
 
-                    <span class="nav-link pending-link" aria-disabled="true">
+                    <a class="nav-link {{#if activeSegmentDistribution}}active{{/if}}" href="/segment-distribution"
+                        {{#if activeSegmentDistribution}}aria-current="page" {{/if}}>
 
                         <i class="bi bi-pie-chart-fill"></i>
 
                         Segments
 
-                    </span>
+                    </a>
 
                 </li>
 

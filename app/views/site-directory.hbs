@@ -1,0 +1,183 @@
+<div id="site-directory-page">
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2 class="page-title">
+
+                <i class="bi bi-buildings-fill me-2"></i>
+
+                Site Directory
+
+            </h2>
+
+            <p class="page-description">
+
+                Explore supercomputer hosting sites by country
+                across historical TOP500 publications.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <section class="card site-filter-card mb-4">
+
+        <div class="card-body">
+
+            <form id="site-filter-form" method="GET" action="/site-directory" hx-get="/site-directory"
+                hx-target="#site-results" hx-swap="innerHTML" hx-trigger="submit" hx-push-url="true"
+                hx-sync="#site-directory-page:replace">
+
+                <div class="row g-3 align-items-end">
+
+                    <!-- Country -->
+
+                    <div class="col-12 col-md-6 col-xl-3">
+
+                        <label for="siteCountry" class="form-label">
+
+                            <i class="bi bi-globe2 me-1"></i>
+
+                            Country
+
+                        </label>
+
+                        <select id="siteCountry" name="country_id" class="form-select">
+
+                            <option value="" {{#unless hasCountry}}selected{{/unless}}>
+
+                                Select a country
+
+                            </option>
+
+                            {{#each countryOptions}}
+
+                            <option value="{{countryId}}" {{#if selected}}selected{{/if}}>
+
+                                {{countryName}}
+
+                            </option>
+
+                            {{/each}}
+
+                        </select>
+
+                    </div>
+
+                    <!-- Search -->
+
+                    <div class="col-12 col-md-6 col-xl-5">
+
+                        <label for="siteSearch" class="form-label">
+
+                            <i class="bi bi-search me-1"></i>
+
+                            Search Site
+
+                        </label>
+
+                        <div class="input-group site-search-group">
+
+                            <input type="search" id="siteSearch" name="search" value="{{search}}" class="form-control"
+                                placeholder="Search by site name or site ID" maxlength="150" autocomplete="off"
+                                {{#unless hasCountry}}disabled{{/unless}}>
+
+                            <button type="submit" id="siteSearchButton" class="btn btn-primary" title="Search"
+                                aria-label="Search sites" {{#unless hasCountry}}disabled{{/unless}}>
+
+                                <i class="bi bi-search"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Rows per page -->
+
+                    <div class="col-6 col-md-6 col-xl-2">
+
+                        <label for="siteLimit" class="form-label">
+
+                            <i class="bi bi-list-ol me-1"></i>
+
+                            Rows per Page
+
+                        </label>
+
+                        <select id="siteLimit" name="limit" class="form-select" {{#unless
+                            hasCountry}}disabled{{/unless}}>
+
+                            {{#each limitOptions}}
+
+                            <option value="{{value}}" {{#if selected}}selected{{/if}}>
+
+                                {{value}}
+
+                            </option>
+
+                            {{/each}}
+
+                        </select>
+
+                    </div>
+
+                    <!-- Reset -->
+
+                    <div class="col-6 col-md-6 col-xl-2">
+
+                        <a id="siteResetButton" href="/site-directory" hx-get="/site-directory"
+                            hx-target="#site-results" hx-swap="innerHTML" hx-push-url="true"
+                            hx-sync="#site-directory-page:replace" class="btn btn-outline-secondary site-reset-btn">
+
+                            <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                            Reset
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <noscript>
+
+                    <button type="submit" class="btn btn-primary mt-3">
+
+                        Apply
+
+                    </button>
+
+                </noscript>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <div id="site-error" class="alert alert-danger d-none" role="alert">
+
+        Unable to retrieve hosting sites.
+        Please try again.
+
+    </div>
+
+    <div id="site-results" aria-live="polite">
+
+        {{#if hasCountry}}
+
+        {{> site-directory-results}}
+
+        {{else}}
+
+        {{> site-directory-empty}}
+
+        {{/if}}
+
+    </div>
+
+</div>

@@ -1,0 +1,431 @@
+<!-- Country summary cards -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-12 col-md-4">
+
+        <div class="card summary-card h-100">
+
+            <div class="card-body">
+
+                <div class="summary-heading">
+
+                    <span>Hosting Sites</span>
+
+                    <i class="bi bi-buildings"></i>
+
+                </div>
+
+                <div class="summary-value">
+
+                    {{summary.totalSites}}
+
+                </div>
+
+                <div class="summary-caption">
+
+                    Distinct sites in {{countryName}}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-md-4">
+
+        <div class="card summary-card h-100">
+
+            <div class="card-body">
+
+                <div class="summary-heading">
+
+                    <span>Supercomputers</span>
+
+                    <i class="bi bi-pc-display"></i>
+
+                </div>
+
+                <div class="summary-value">
+
+                    {{summary.totalSystems}}
+
+                </div>
+
+                <div class="summary-caption">
+
+                    Distinct systems across all publications
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-12 col-md-4">
+
+        <div class="card summary-card h-100">
+
+            <div class="card-body">
+
+                <div class="summary-heading">
+
+                    <span>Ranking Records</span>
+
+                    <i class="bi bi-journal-text"></i>
+
+                </div>
+
+                <div class="summary-value">
+
+                    {{summary.totalRecords}}
+
+                </div>
+
+                <div class="summary-caption">
+
+                    Historical ranking appearances
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Hosting site directory -->
+
+<section id="site-table-panel" class="card dashboard-panel site-directory-panel">
+
+    <div class="card-header site-table-header">
+
+        <div>
+
+            <h3>
+
+                <i class="bi bi-buildings me-2"></i>
+
+                Hosting Sites
+
+            </h3>
+
+            <div class="panel-description">
+
+                {{countryName}} · All Publications
+
+            </div>
+
+        </div>
+
+        <span class="site-result-count">
+
+            {{totalResults}} results
+
+        </span>
+
+    </div>
+
+    {{#if hasResults}}
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle site-directory-table mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th class="text-center">
+
+                        No.
+
+                    </th>
+
+                    <th>
+
+                        Site ID
+
+                    </th>
+
+                    <th>
+
+                        Site Name
+
+                        <i class="bi bi-sort-alpha-down ms-1"></i>
+
+                    </th>
+
+                    <th>
+
+                        Latest Segment
+
+                    </th>
+
+                    <th class="text-center">
+
+                        Systems
+
+                    </th>
+
+                    <th class="text-center">
+
+                        Publications
+
+                    </th>
+
+                    <th>
+
+                        Last Appearance
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {{#each sites}}
+
+                <tr>
+
+                    <td class="text-center site-row-number">
+
+                        {{number}}
+
+                    </td>
+
+                    <td class="site-id">
+
+                        {{siteId}}
+
+                    </td>
+
+                    <td class="site-name">
+
+                        {{siteName}}
+
+                    </td>
+
+                    <td>
+
+                        <span class="site-segment-badge {{segmentClass}}">
+
+                            {{segmentName}}
+
+                        </span>
+
+                    </td>
+
+                    <td class="text-center site-system-count">
+
+                        {{totalSystems}}
+
+                    </td>
+
+                    <td class="text-center site-publication-count">
+
+                        {{publicationCount}}
+
+                    </td>
+
+                    <td class="site-last-appearance">
+
+                        {{lastAppearance}}
+
+                    </td>
+
+                </tr>
+
+                {{/each}}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Pagination -->
+
+    <div class="site-pagination-container">
+
+        <div class="site-pagination-info">
+
+            Showing
+
+            <strong>{{pagination.start}}</strong>
+
+            to
+
+            <strong>{{pagination.end}}</strong>
+
+            of
+
+            <strong>{{totalResults}}</strong>
+
+            sites
+
+        </div>
+
+        {{#if pagination.showPagination}}
+
+        <nav aria-label="Site directory pagination">
+
+            <ul class="pagination site-pagination mb-0">
+
+                <li class="page-item {{#unless pagination.hasPrevious}}disabled{{/unless}}">
+
+                    {{#if pagination.hasPrevious}}
+
+                    <a class="page-link" href="{{pagination.previousUrl}}" hx-get="{{pagination.previousUrl}}"
+                        hx-target="#site-results" hx-swap="innerHTML show:#site-table-panel:top" hx-push-url="true"
+                        hx-sync="#site-directory-page:replace" aria-label="Previous page">
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </a>
+
+                    {{else}}
+
+                    <span class="page-link">
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </span>
+
+                    {{/if}}
+
+                </li>
+
+                {{#each pagination.pages}}
+
+                {{#if ellipsis}}
+
+                <li class="page-item disabled">
+
+                    <span class="page-link">
+
+                        …
+
+                    </span>
+
+                </li>
+
+                {{else}}
+
+                <li class="page-item {{#if active}}active{{/if}}">
+
+                    {{#if active}}
+
+                    <span class="page-link" aria-current="page">
+
+                        {{number}}
+
+                    </span>
+
+                    {{else}}
+
+                    <a class="page-link" href="{{url}}" hx-get="{{url}}" hx-target="#site-results"
+                        hx-swap="innerHTML show:#site-table-panel:top" hx-push-url="true"
+                        hx-sync="#site-directory-page:replace">
+
+                        {{number}}
+
+                    </a>
+
+                    {{/if}}
+
+                </li>
+
+                {{/if}}
+
+                {{/each}}
+
+                <li class="page-item {{#unless pagination.hasNext}}disabled{{/unless}}">
+
+                    {{#if pagination.hasNext}}
+
+                    <a class="page-link" href="{{pagination.nextUrl}}" hx-get="{{pagination.nextUrl}}"
+                        hx-target="#site-results" hx-swap="innerHTML show:#site-table-panel:top" hx-push-url="true"
+                        hx-sync="#site-directory-page:replace" aria-label="Next page">
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+
+                    {{else}}
+
+                    <span class="page-link">
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </span>
+
+                    {{/if}}
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+        {{/if}}
+
+    </div>
+
+    {{else}}
+
+    <div class="site-empty-state">
+
+        <i class="bi bi-search"></i>
+
+        <h3>No matching sites</h3>
+
+        {{#if hasSearch}}
+
+        <p>
+
+            No site name or Site ID matches
+            “{{search}}” in {{countryName}}.
+
+        </p>
+
+        {{else}}
+
+        <p>
+
+            No hosting sites are available
+            for the selected country.
+
+        </p>
+
+        {{/if}}
+
+        <a href="/site-directory?country_id={{countryId}}" class="btn btn-primary">
+
+            Clear Search
+
+        </a>
+
+    </div>
+
+    {{/if}}
+
+    <div class="site-directory-note">
+
+        <i class="bi bi-info-circle me-1"></i>
+
+        Each Site ID is listed once using its latest recorded
+        name and segment. System counts represent distinct
+        supercomputers across all ranking publications.
+
+    </div>
+
+</section>

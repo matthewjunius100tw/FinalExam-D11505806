@@ -32,12 +32,9 @@
         <div class="card-body">
 
             <form id="country-analysis-form" class="row g-3 align-items-end" method="GET" action="/country-analysis"
-                hx-get="/country-analysis" hx-trigger="change, submit" hx-target="#country-results"
+                hx-get="/country-analysis" hx-trigger="submit" hx-target="#country-results"
                 hx-select="#country-results" hx-swap="outerHTML" hx-push-url="true"
-                hx-sync="#country-analysis-page:replace"
-                hx-on::before-request="document.getElementById('country-error').hidden = true"
-                hx-on::response-error="document.getElementById('country-error').hidden = false"
-                hx-on::send-error="document.getElementById('country-error').hidden = false">
+                hx-sync="#country-analysis-page:replace">
 
                 <!-- Country selection -->
 

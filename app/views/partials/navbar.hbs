@@ -9,7 +9,12 @@
             <span>
 
                 TOP500
-                <span class="brand-accent">Explorer</span>
+
+                <span class="brand-accent">
+
+                    Explorer
+
+                </span>
 
             </span>
 
@@ -26,6 +31,8 @@
 
             <ul class="navbar-nav me-auto workspace-menu">
 
+                <!-- Home -->
+
                 <li class="nav-item">
 
                     <a class="nav-link {{#if activeHome}}active{{/if}}" href="/" {{#if activeHome}}aria-current="page"
@@ -38,6 +45,8 @@
                     </a>
 
                 </li>
+
+                <!-- Regional Performance -->
 
                 <li class="nav-item">
 
@@ -52,6 +61,8 @@
 
                 </li>
 
+                <!-- Segment Distribution -->
+
                 <li class="nav-item">
 
                     <a class="nav-link {{#if activeSegmentDistribution}}active{{/if}}" href="/segment-distribution"
@@ -64,6 +75,8 @@
                     </a>
 
                 </li>
+
+                <!-- Site Directory -->
 
                 <li class="nav-item">
 
@@ -78,17 +91,22 @@
 
                 </li>
 
+                <!-- Country Analysis -->
+
                 <li class="nav-item">
 
-                    <span class="nav-link pending-link" aria-disabled="true">
+                    <a class="nav-link {{#if activeCountryAnalysis}}active{{/if}}" href="/country-analysis" {{#if
+                        activeCountryAnalysis}}aria-current="page" {{/if}}>
 
                         <i class="bi bi-geo-alt-fill"></i>
 
                         Countries
 
-                    </span>
+                    </a>
 
                 </li>
+
+                <!-- Ranking Explorer -->
 
                 <li class="nav-item">
 
@@ -101,6 +119,8 @@
                     </span>
 
                 </li>
+
+                <!-- System History -->
 
                 <li class="nav-item">
 

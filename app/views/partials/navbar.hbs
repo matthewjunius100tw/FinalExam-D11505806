@@ -110,13 +110,14 @@
 
                 <li class="nav-item">
 
-                    <span class="nav-link pending-link" aria-disabled="true">
+                    <a class="nav-link {{#if activeRankings}}active{{/if}}" href="/ranking-explorer" {{#if
+                        activeRankings}}aria-current="page" {{/if}}>
 
                         <i class="bi bi-trophy-fill"></i>
 
                         Rankings
 
-                    </span>
+                    </a>
 
                 </li>
 

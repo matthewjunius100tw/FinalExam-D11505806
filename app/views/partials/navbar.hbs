@@ -125,13 +125,16 @@
 
                 <li class="nav-item">
 
-                    <span class="nav-link pending-link" aria-disabled="true">
+                    <a
+                        class="nav-link {{#if activeHistory}}active{{/if}}"
+                        href="/system-history"
+                        {{#if activeHistory}}aria-current="page"{{/if}}>
 
                         <i class="bi bi-clock-history"></i>
 
                         History
 
-                    </span>
+                    </a>
 
                 </li>
 

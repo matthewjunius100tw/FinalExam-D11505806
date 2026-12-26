@@ -1,0 +1,88 @@
+# TOP500 Explorer
+# Software Engineering in Construction Information Systems
+# Final Examination
+# Student ID: D11505806
+
+services:
+  # MySQL database service
+  db:
+    build:
+      context: .
+      target: database
+
+    command:
+      - --secure-file-priv=/var/lib/mysql-files
+
+    environment:
+      MYSQL_DATABASE: top500_db
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_USER: top500_reader
+      MYSQL_PASSWORD: "${TOP500_DB_PASSWORD:-top500_local_demo}"
+
+    volumes:
+      - db_data:/var/lib/mysql
+      - db_key:/opt/top500-key
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          test -s /opt/top500-key/mysql-public.pem &&
+          MYSQL_PWD="$$MYSQL_PASSWORD" mysql
+          --protocol=TCP
+          -h127.0.0.1
+          -u"$$MYSQL_USER"
+          -D"$$MYSQL_DATABASE"
+          -Nse 'SELECT COUNT(*) FROM rankings'
+          | grep -qx 9000
+
+      interval: 5s
+      timeout: 5s
+      retries: 36
+      start_period: 30s
+
+  # Node.js web application service
+  web:
+    build:
+      context: .
+      target: web
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      PORT: "3000"
+
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: top500_db
+      DB_USER: top500_reader
+      DB_PASSWORD: "${TOP500_DB_PASSWORD:-top500_local_demo}"
+
+      DB_PUBLIC_KEY_PATH: /opt/top500-key/mysql-public.pem
+
+    volumes:
+      - db_key:/opt/top500-key:ro
+
+    ports:
+      - "127.0.0.1:${TOP500_PORT:-3000}:3000"
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          fetch('http://127.0.0.1:3000/health')
+          .then(response => process.exit(response.ok ? 0 : 1))
+          .catch(() => process.exit(1))
+
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+# Persistent Docker volumes
+volumes:
+  db_data:
+  db_key:

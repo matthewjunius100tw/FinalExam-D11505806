@@ -1,0 +1,32 @@
+# Exclude all files by default
+**
+
+# Docker build configuration
+!Dockerfile
+
+# Application source code
+!app/
+!app/**
+
+# Original TOP500 dataset
+!data/
+!data/data.tsv
+
+# Database implementation and ETL
+!etl.sql
+
+# Database initialization scripts
+!docker/
+!docker/**
+
+# Exclude locally installed dependencies
+**/node_modules
+
+# Exclude local environment configurations
+**/.env*
+
+# Exclude authentication key files
+**/*.pem
+
+# Exclude application logs
+**/*.log

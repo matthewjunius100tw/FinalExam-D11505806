@@ -33,11 +33,8 @@
         <div class="card-body">
 
             <form id="ranking-filter-form" class="row g-3 align-items-end" method="GET" action="/ranking-explorer"
-                hx-get="/ranking-explorer" hx-trigger="input delay:300ms, submit" hx-select="#ranking-results"
-                hx-target="#ranking-results" hx-swap="outerHTML" hx-replace-url="true" hx-sync="#ranking-page:replace"
-                hx-on::before-request="document.getElementById('ranking-error').hidden = true"
-                hx-on::response-error="document.getElementById('ranking-error').hidden = false"
-                hx-on::send-error="document.getElementById('ranking-error').hidden = false" novalidate>
+                hx-get="/ranking-explorer" hx-trigger="submit" hx-select="#ranking-results"
+                hx-target="#ranking-results" hx-swap="outerHTML" hx-replace-url="true" hx-sync="#ranking-page:replace" novalidate>
 
                 <!-- Ranking publication -->
 

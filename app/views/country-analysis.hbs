@@ -1,0 +1,393 @@
+<div id="country-analysis-page">
+
+    <!-- Page heading -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2 class="page-title">
+
+                <i class="bi bi-geo-alt-fill me-2"></i>
+
+                Country Analysis
+
+            </h2>
+
+            <p class="page-description">
+
+                Explore supercomputer distribution by segment
+                for a selected country and ranking publication.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Country analysis filters -->
+
+    <section class="card site-filter-card mb-4">
+
+        <div class="card-body">
+
+            <form id="country-analysis-form" class="row g-3 align-items-end" method="GET" action="/country-analysis"
+                hx-get="/country-analysis" hx-trigger="change" hx-target="#country-results" hx-select="#country-results"
+                hx-swap="outerHTML" hx-push-url="true" hx-sync="#country-analysis-page:replace"
+                hx-on::before-request="document.getElementById('country-error').hidden = true"
+                hx-on::response-error="document.getElementById('country-error').hidden = false"
+                hx-on::send-error="document.getElementById('country-error').hidden = false">
+
+                <!-- Country selection -->
+
+                <div class="col-12 col-md-6 col-xl-5">
+
+                    <label for="country" class="form-label">
+
+                        <i class="bi bi-globe2 me-1"></i>
+
+                        Country
+
+                    </label>
+
+                    <select id="country" name="country_id" class="form-select">
+
+                        <option value="">
+
+                            Select a country
+
+                        </option>
+
+                        {{#each countries}}
+
+                        <option value="{{id}}" {{#if selected}}selected{{/if}}>
+
+                            {{name}}
+
+                        </option>
+
+                        {{/each}}
+
+                    </select>
+
+                </div>
+
+                <!-- Ranking publication selection -->
+
+                <div class="col-12 col-md-6 col-xl-5">
+
+                    <label for="publication" class="form-label">
+
+                        <i class="bi bi-calendar3 me-1"></i>
+
+                        Ranking Publication
+
+                    </label>
+
+                    <select id="publication" name="list_id" class="form-select">
+
+                        <option value="">
+
+                            Select a publication
+
+                        </option>
+
+                        {{#each lists}}
+
+                        <option value="{{id}}" {{#if selected}}selected{{/if}}>
+
+                            {{name}}
+
+                        </option>
+
+                        {{/each}}
+
+                    </select>
+
+                </div>
+
+                <!-- Reset button -->
+
+                <div class="col-12 col-xl-2">
+
+                    <a id="countryResetButton" href="/country-analysis" hx-get="/country-analysis"
+                        hx-target="#country-analysis-page" hx-select="#country-analysis-page" hx-swap="outerHTML"
+                        hx-push-url="true" hx-sync="#country-analysis-page:replace"
+                        class="btn btn-outline-secondary site-reset-btn">
+
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                        Reset
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Error notification -->
+
+    <div id="country-error" class="alert alert-danger" role="alert" hidden>
+
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+        Results could not be updated.
+        Please try again.
+
+    </div>
+
+    <!-- Country analysis results -->
+
+    <div aria-live="polite">
+
+        <section id="country-results" class="card {{#if ready}}dashboard-panel{{else}}site-initial-state{{/if}}">
+
+            {{#if ready}}
+
+            <!-- Results header -->
+
+            <div class="card-header segment-table-header">
+
+                <div>
+
+                    <h3>
+
+                        <i class="bi bi-bar-chart-fill me-2"></i>
+
+                        Segment Distribution
+
+                    </h3>
+
+                    <div class="panel-description">
+
+                        {{country}} · {{publication}}
+
+                    </div>
+
+                </div>
+
+                <span class="segment-result-count">
+
+                    {{total}} systems
+
+                </span>
+
+            </div>
+
+            {{#if rows}}
+
+            <!-- Segment distribution table -->
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle segment-results-table mb-0">
+
+                    <thead>
+
+                        <tr>
+
+                            <th scope="col" class="text-center">
+
+                                No.
+
+                            </th>
+
+                            <th scope="col">
+
+                                Segment
+
+                            </th>
+
+                            <th scope="col" class="text-end" aria-sort="descending">
+
+                                Systems
+
+                                <i class="bi bi-sort-down ms-1"></i>
+
+                            </th>
+
+                            <th scope="col" class="w-50">
+
+                                Share of Country Total
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {{#each rows}}
+
+                        <tr>
+
+                            <td class="text-center">
+
+                                {{number}}
+
+                            </td>
+
+                            <td class="fw-semibold">
+
+                                {{segment}}
+
+                            </td>
+
+                            <td class="text-end numeric-cell segment-count-cell">
+
+                                {{systems}}
+
+                            </td>
+
+                            <td>
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <div class="progress flex-grow-1" aria-hidden="true"
+                                        style="height: 12px; border-radius: 8px; background-color: #eaf0f5;">
+
+                                        <div class="progress-bar"
+                                            style="width: {{share}}%; background-color: #1769aa; border-radius: 8px;">
+                                        </div>
+
+                                    </div>
+
+                                    <span class="numeric-cell text-end fw-semibold" style="min-width: 65px;">
+
+                                        {{share}}%
+
+                                    </span>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {{/each}}
+
+                    </tbody>
+
+                    <!-- Total row -->
+
+                    <tfoot>
+
+                        <tr>
+
+                            <td colspan="2">
+
+                                Total
+
+                            </td>
+
+                            <td class="text-end">
+
+                                {{total}}
+
+                            </td>
+
+                            <td class="text-end">
+
+                                100.0%
+
+                            </td>
+
+                        </tr>
+
+                    </tfoot>
+
+                </table>
+
+            </div>
+
+            <!-- Information footer -->
+
+            <div class="segment-table-footer">
+
+                <i class="bi bi-info-circle me-1"></i>
+
+                Percentages represent each segment's share
+                of the total ranked supercomputers in the
+                selected country and publication.
+                Figures may not sum to exactly 100% due to rounding.
+
+            </div>
+
+            {{else}}
+
+            <!-- No matching records -->
+
+            <div class="site-empty-state">
+
+                <i class="bi bi-search"></i>
+
+                <h3>
+
+                    No ranked supercomputers found
+
+                </h3>
+
+                <p>
+
+                    No supercomputers were recorded for
+                    {{country}} in the {{publication}}
+                    ranking publication.
+
+                    Try selecting another country or publication.
+
+                </p>
+
+                <a href="/country-analysis" hx-get="/country-analysis" hx-target="#country-analysis-page"
+                    hx-select="#country-analysis-page" hx-swap="outerHTML" hx-push-url="true"
+                    hx-sync="#country-analysis-page:replace" class="btn btn-primary">
+
+                    <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                    Reset Filters
+
+                </a>
+
+            </div>
+
+            {{/if}}
+
+            {{else}}
+
+            <!-- Initial selection state -->
+
+            <div class="card-body">
+
+                <div class="site-initial-icon">
+
+                    <i class="bi bi-globe2"></i>
+
+                </div>
+
+                <h3>
+
+                    Select a country and ranking publication
+
+                </h3>
+
+                <p>
+
+                    Choose a country and ranking publication
+                    from the dropdowns above to explore
+                    supercomputer distribution across segments.
+
+                </p>
+
+            </div>
+
+            {{/if}}
+
+        </section>
+
+    </div>
+
+</div>

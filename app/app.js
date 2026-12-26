@@ -20,15 +20,22 @@ const siteDirectoryRoutes = require(
     "./routes/siteDirectoryRoutes"
 );
 
+const countryAnalysisRoutes = require(
+    "./routes/countryAnalysisRoutes"
+);
+
 const app = express();
 
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(
+    process.env.PORT || 3000
+);
 
 // Configure Handlebars
 app.engine(
     "hbs",
     engine({
         extname: ".hbs",
+
         defaultLayout: "main",
 
         layoutsDir: path.join(
@@ -45,21 +52,37 @@ app.engine(
     })
 );
 
-app.set("view engine", "hbs");
+app.set(
+    "view engine",
+    "hbs"
+);
 
 app.set(
     "views",
-    path.join(__dirname, "views")
+    path.join(
+        __dirname,
+        "views"
+    )
 );
 
 // Request parsing
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
+app.use(
+    express.urlencoded({
+        extended: true
+    })
+);
+
+app.use(
+    express.json()
+);
 
 // Application static files
 app.use(
     express.static(
-        path.join(__dirname, "public")
+        path.join(
+            __dirname,
+            "public"
+        )
     )
 );
 
@@ -124,11 +147,17 @@ app.use((req, res, next) => {
     res.locals.activeSiteDirectory =
         currentPath === "/site-directory";
 
+    res.locals.activeCountryAnalysis =
+        currentPath === "/country-analysis";
+
     next();
 });
 
 // Application routes
-app.use("/", homeRoutes);
+app.use(
+    "/",
+    homeRoutes
+);
 
 app.use(
     "/regional-performance",
@@ -143,6 +172,11 @@ app.use(
 app.use(
     "/site-directory",
     siteDirectoryRoutes
+);
+
+app.use(
+    "/country-analysis",
+    countryAnalysisRoutes
 );
 
 // Application health
@@ -169,7 +203,9 @@ app.get("/health", async (req, res) => {
 
 // Unknown routes
 app.use((req, res) => {
-    res.status(404).send("404 - Page not found");
+    res.status(404).send(
+        "404 - Page not found"
+    );
 });
 
 // Application errors
@@ -180,7 +216,9 @@ app.use((error, req, res, next) => {
         return next(error);
     }
 
-    res.status(500).send("Internal server error");
+    res.status(500).send(
+        "Internal server error"
+    );
 });
 
 // Start server
@@ -188,9 +226,17 @@ const server = app.listen(
     PORT,
     "0.0.0.0",
     async () => {
-        console.log("-----------------------------------");
-        console.log("TOP500 Explorer");
-        console.log(`Website: http://localhost:${PORT}`);
+        console.log(
+            "-----------------------------------"
+        );
+
+        console.log(
+            "TOP500 Explorer"
+        );
+
+        console.log(
+            `Website: http://localhost:${PORT}`
+        );
 
         try {
             await pool.query("SELECT 1");
@@ -206,7 +252,9 @@ const server = app.listen(
             );
         }
 
-        console.log("-----------------------------------");
+        console.log(
+            "-----------------------------------"
+        );
     }
 );
 
@@ -214,9 +262,17 @@ const server = app.listen(
 function shutdown() {
     server.close(async () => {
         await pool.end();
+
         process.exit(0);
     });
 }
 
-process.on("SIGINT", shutdown);
-process.on("SIGTERM", shutdown);
+process.on(
+    "SIGINT",
+    shutdown
+);
+
+process.on(
+    "SIGTERM",
+    shutdown
+);

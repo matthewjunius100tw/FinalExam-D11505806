@@ -24,6 +24,10 @@ const countryAnalysisRoutes = require(
     "./routes/countryAnalysisRoutes"
 );
 
+const rankingExplorerRoutes = require(
+    "./routes/rankingExplorerRoutes"
+);
+
 const app = express();
 
 const PORT = Number(
@@ -150,6 +154,9 @@ app.use((req, res, next) => {
     res.locals.activeCountryAnalysis =
         currentPath === "/country-analysis";
 
+    res.locals.activeRankings =
+        currentPath === "/ranking-explorer";
+
     next();
 });
 
@@ -177,6 +184,11 @@ app.use(
 app.use(
     "/country-analysis",
     countryAnalysisRoutes
+);
+
+app.use(
+    "/ranking-explorer",
+    rankingExplorerRoutes
 );
 
 // Application health

@@ -1,0 +1,723 @@
+<div id="ranking-page">
+
+    <!-- Page heading -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2 class="page-title">
+
+                <i class="bi bi-trophy-fill me-2"></i>
+
+                Ranking Explorer
+
+            </h2>
+
+            <p class="page-description">
+
+                Find supercomputers by ranking publication
+                and explore their performance within
+                a specified rank range.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Ranking filters -->
+
+    <section class="card ranking-filter-card mb-4">
+
+        <div class="card-body">
+
+            <form id="ranking-filter-form" class="row g-3 align-items-end" method="GET" action="/ranking-explorer"
+                hx-get="/ranking-explorer" hx-trigger="input delay:300ms, submit" hx-select="#ranking-results"
+                hx-target="#ranking-results" hx-swap="outerHTML" hx-replace-url="true" hx-sync="#ranking-page:replace"
+                hx-on::before-request="document.getElementById('ranking-error').hidden = true"
+                hx-on::response-error="document.getElementById('ranking-error').hidden = false"
+                hx-on::send-error="document.getElementById('ranking-error').hidden = false" novalidate>
+
+                <!-- Ranking publication -->
+
+                <div class="col-12 col-md-6 col-xl-4">
+
+                    <label class="form-label" for="rankList">
+
+                        <i class="bi bi-calendar3 me-1"></i>
+
+                        Ranking Publication
+
+                    </label>
+
+                    <select class="form-select" id="rankList" name="list_id">
+
+                        <option value="">
+
+                            Select a publication
+
+                        </option>
+
+                        {{#each options}}
+
+                        <option value="{{id}}" {{#if selected}}selected{{/if}}>
+
+                            {{label}}
+
+                        </option>
+
+                        {{/each}}
+
+                    </select>
+
+                </div>
+
+                <!-- Minimum rank -->
+
+                <div class="col-6 col-md-3 col-xl-2">
+
+                    <label class="form-label" for="rankMin">
+
+                        <i class="bi bi-arrow-up me-1"></i>
+
+                        Minimum Rank
+
+                    </label>
+
+                    <input class="form-control" id="rankMin" name="min" type="text" inputmode="numeric"
+                        autocomplete="off" placeholder="1" value="{{min}}">
+
+                </div>
+
+                <!-- Maximum rank -->
+
+                <div class="col-6 col-md-3 col-xl-2">
+
+                    <label class="form-label" for="rankMax">
+
+                        <i class="bi bi-arrow-down me-1"></i>
+
+                        Maximum Rank
+
+                    </label>
+
+                    <input class="form-control" id="rankMax" name="max" type="text" inputmode="numeric"
+                        autocomplete="off" placeholder="500" value="{{max}}">
+
+                </div>
+
+                <!-- Rows per page -->
+
+                <div class="col-6 col-xl-2">
+
+                    <label class="form-label" for="rankSize">
+
+                        <i class="bi bi-list-ol me-1"></i>
+
+                        Rows per Page
+
+                    </label>
+
+                    <select class="form-select" id="rankSize" name="limit">
+
+                        {{#each sizes}}
+
+                        <option value="{{n}}" {{#if selected}}selected{{/if}}>
+
+                            {{n}}
+
+                        </option>
+
+                        {{/each}}
+
+                    </select>
+
+                </div>
+
+                <!-- Reset button -->
+
+                <div class="col-6 col-xl-2">
+
+                    <a href="/ranking-explorer" class="btn btn-outline-secondary ranking-reset-btn">
+
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                        Reset
+
+                    </a>
+
+                </div>
+
+                <!-- Fallback when JavaScript is disabled -->
+
+                <noscript>
+
+                    <button class="btn btn-primary" type="submit">
+
+                        Search
+
+                    </button>
+
+                </noscript>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Error notification -->
+
+    <div id="ranking-error" class="alert alert-danger" role="alert" hidden>
+
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+        Ranking results could not be updated.
+        Please try again.
+
+    </div>
+
+    <!-- Ranking results -->
+
+    <div aria-live="polite">
+
+        <div id="ranking-results">
+
+            {{#if warning}}
+
+            <!-- Validation warning -->
+
+            <div class="alert alert-warning" role="alert">
+
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                {{warning}}
+
+            </div>
+
+            {{else if ready}}
+
+            <!-- Ranking results panel -->
+
+            <section class="card dashboard-panel ranking-panel">
+
+                <!-- Table header -->
+
+                <div class="card-header ranking-table-header">
+
+                    <div>
+
+                        <h3>
+
+                            <i class="bi bi-trophy-fill me-2"></i>
+
+                            Ranked Supercomputers
+
+                        </h3>
+
+                        <div class="panel-description">
+
+                            {{publication}} · Ranks {{min}}–{{max}}
+
+                        </div>
+
+                    </div>
+
+                    <span class="ranking-result-count">
+
+                        {{total}} results
+
+                    </span>
+
+                </div>
+
+                {{#if rows}}
+
+                <!-- Ranking table -->
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle ranking-table mb-0">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col" class="text-center" aria-sort="ascending">
+
+                                    Rank
+
+                                    <i class="bi bi-sort-up ms-1"></i>
+
+                                </th>
+
+                                <th scope="col">
+
+                                    System ID
+
+                                </th>
+
+                                <th scope="col">
+
+                                    Computer
+
+                                </th>
+
+                                <th scope="col" class="text-end">
+
+                                    Cores
+
+                                </th>
+
+                                <th scope="col" class="text-end">
+
+                                    Rmax (TFlop/s)
+
+                                </th>
+
+                                <th scope="col" class="text-end">
+
+                                    Rpeak (TFlop/s)
+
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {{#each rows}}
+
+                            <!-- Main ranking row -->
+
+                            <tr class="ranking-main-row">
+
+                                <!-- Original ranking position -->
+
+                                <td class="text-center ranking-position">
+
+                                    {{rank_position}}
+
+                                </td>
+
+                                <!-- System ID and expandable button -->
+
+                                <td class="ranking-system-cell">
+
+                                    <button type="button" class="ranking-detail-toggle collapsed"
+                                        data-bs-toggle="collapse" data-bs-target="#ranking-detail-{{rank_position}}"
+                                        aria-expanded="false" aria-controls="ranking-detail-{{rank_position}}"
+                                        aria-label="View details for system {{system_id}}">
+
+                                        <span>
+
+                                            {{system_id}}
+
+                                        </span>
+
+                                        <i class="bi bi-chevron-down" aria-hidden="true">
+                                        </i>
+
+                                    </button>
+
+                                </td>
+
+                                <!-- Complete computer description -->
+
+                                <td class="ranking-computer">
+
+                                    {{#if computer_description}}
+
+                                    {{computer_description}}
+
+                                    {{else}}
+
+                                    —
+
+                                    {{/if}}
+
+                                </td>
+
+                                <!-- Total cores -->
+
+                                <td class="text-end ranking-numeric">
+
+                                    {{cores}}
+
+                                </td>
+
+                                <!-- Rmax -->
+
+                                <td class="text-end ranking-numeric">
+
+                                    {{rmax}}
+
+                                </td>
+
+                                <!-- Rpeak -->
+
+                                <td class="text-end ranking-numeric">
+
+                                    {{rpeak}}
+
+                                </td>
+
+                            </tr>
+
+                            <!-- Expandable information row -->
+
+                            <tr class="ranking-detail-row">
+
+                                <td colspan="6">
+
+                                    <div class="collapse" id="ranking-detail-{{rank_position}}">
+
+                                        <dl class="ranking-detail-content">
+
+                                            <!-- Manufacturer -->
+
+                                            <div class="ranking-detail-item">
+
+                                                <dt>
+
+                                                    <i class="bi bi-gear-fill me-1"></i>
+
+                                                    Manufacturer
+
+                                                </dt>
+
+                                                <dd>
+
+                                                    {{#if manufacturer_name}}
+
+                                                    {{manufacturer_name}}
+
+                                                    {{else}}
+
+                                                    —
+
+                                                    {{/if}}
+
+                                                </dd>
+
+                                            </div>
+
+                                            <!-- Hosting site -->
+
+                                            <div class="ranking-detail-item">
+
+                                                <dt>
+
+                                                    <i class="bi bi-buildings me-1"></i>
+
+                                                    Hosting Site
+
+                                                </dt>
+
+                                                <dd>
+
+                                                    {{#if site_name}}
+
+                                                    {{site_name}}
+
+                                                    {{else}}
+
+                                                    —
+
+                                                    {{/if}}
+
+                                                </dd>
+
+                                            </div>
+
+                                            <!-- Segment -->
+
+                                            <div class="ranking-detail-item">
+
+                                                <dt>
+
+                                                    <i class="bi bi-pie-chart me-1"></i>
+
+                                                    Segment
+
+                                                </dt>
+
+                                                <dd>
+
+                                                    {{#if segment_name}}
+
+                                                    {{segment_name}}
+
+                                                    {{else}}
+
+                                                    —
+
+                                                    {{/if}}
+
+                                                </dd>
+
+                                            </div>
+
+                                            <!-- Country -->
+
+                                            <div class="ranking-detail-item">
+
+                                                <dt>
+
+                                                    <i class="bi bi-globe2 me-1"></i>
+
+                                                    Country
+
+                                                </dt>
+
+                                                <dd>
+
+                                                    {{#if country_name}}
+
+                                                    {{country_name}}
+
+                                                    {{else}}
+
+                                                    —
+
+                                                    {{/if}}
+
+                                                </dd>
+
+                                            </div>
+
+                                        </dl>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            {{/each}}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Pagination -->
+
+                <div class="ranking-pagination-container">
+
+                    <div class="ranking-pagination-info">
+
+                        Showing
+
+                        <strong>{{pagination.start}}</strong>
+
+                        to
+
+                        <strong>{{pagination.end}}</strong>
+
+                        of
+
+                        <strong>{{total}}</strong>
+
+                        results
+
+                    </div>
+
+                    {{#if pagination.showPagination}}
+
+                    <nav aria-label="Ranking pagination" hx-boost="true" hx-target="#ranking-results"
+                        hx-select="#ranking-results" hx-swap="outerHTML show:#ranking-results:top"
+                        hx-sync="#ranking-page:replace">
+
+                        <ul class="pagination ranking-pagination mb-0">
+
+                            <!-- Previous page -->
+
+                            <li class="page-item {{#unless pagination.hasPrevious}}disabled{{/unless}}">
+
+                                {{#if pagination.hasPrevious}}
+
+                                <a class="page-link" href="{{pagination.previousUrl}}" aria-label="Previous page">
+
+                                    <i class="bi bi-chevron-left"></i>
+
+                                </a>
+
+                                {{else}}
+
+                                <span class="page-link" aria-disabled="true">
+
+                                    <i class="bi bi-chevron-left"></i>
+
+                                </span>
+
+                                {{/if}}
+
+                            </li>
+
+                            <!-- Page numbers -->
+
+                            {{#each pagination.pages}}
+
+                            {{#if ellipsis}}
+
+                            <li class="page-item disabled">
+
+                                <span class="page-link">
+
+                                    ...
+
+                                </span>
+
+                            </li>
+
+                            {{else}}
+
+                            <li class="page-item {{#if active}}active{{/if}}">
+
+                                {{#if active}}
+
+                                <span class="page-link" aria-current="page">
+
+                                    {{number}}
+
+                                </span>
+
+                                {{else}}
+
+                                <a class="page-link" href="{{url}}">
+
+                                    {{number}}
+
+                                </a>
+
+                                {{/if}}
+
+                            </li>
+
+                            {{/if}}
+
+                            {{/each}}
+
+                            <!-- Next page -->
+
+                            <li class="page-item {{#unless pagination.hasNext}}disabled{{/unless}}">
+
+                                {{#if pagination.hasNext}}
+
+                                <a class="page-link" href="{{pagination.nextUrl}}" aria-label="Next page">
+
+                                    <i class="bi bi-chevron-right"></i>
+
+                                </a>
+
+                                {{else}}
+
+                                <span class="page-link" aria-disabled="true">
+
+                                    <i class="bi bi-chevron-right"></i>
+
+                                </span>
+
+                                {{/if}}
+
+                            </li>
+
+                        </ul>
+
+                    </nav>
+
+                    {{/if}}
+
+                </div>
+
+                <!-- Information footer -->
+
+                <div class="ranking-table-footer">
+
+                    <i class="bi bi-info-circle me-1"></i>
+
+                    Rankings follow the selected TOP500 publication.
+                    Select a System ID to view its manufacturer,
+                    hosting site, segment, and country.
+                    Performance values are displayed in TFlop/s.
+
+                </div>
+
+                {{else}}
+
+                <!-- Empty results -->
+
+                <div class="ranking-empty-state">
+
+                    <i class="bi bi-search"></i>
+
+                    <h3>
+
+                        No ranked supercomputers found
+
+                    </h3>
+
+                    <p>
+
+                        No computers were found within the
+                        selected publication and rank range.
+
+                    </p>
+
+                    <a href="/ranking-explorer" class="btn btn-primary">
+
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                        Reset Filters
+
+                    </a>
+
+                </div>
+
+                {{/if}}
+
+            </section>
+
+            {{else}}
+
+            <!-- Initial selection state -->
+
+            <section class="card ranking-initial-state">
+
+                <div class="card-body">
+
+                    <div class="ranking-initial-icon">
+
+                        <i class="bi bi-trophy"></i>
+
+                    </div>
+
+                    <h3>
+
+                        Select a ranking publication
+
+                    </h3>
+
+                    <p>
+
+                        Choose a publication to explore the
+                        TOP500 supercomputers. Adjust the minimum
+                        and maximum ranks to narrow your search.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            {{/if}}
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,566 @@
+/* Country Analysis filters */
+
+.country-filter-card .card-body {
+    padding: 20px;
+}
+
+.country-filter-card .form-label {
+    margin-bottom: 7px;
+
+    color: var(--top500-navy);
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.country-filter-card .form-label i {
+    color: var(--top500-blue);
+}
+
+.country-filter-card .form-select {
+    min-height: 42px;
+
+    font-size: 14px;
+}
+
+.country-filter-card .form-select:focus {
+    border-color: var(--top500-blue);
+
+    box-shadow:
+        0 0 0 3px rgba(23, 105, 170, 0.12);
+}
+
+/* Reset button */
+
+.country-reset-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 9px 16px;
+
+    border: 1px solid #ccd7e2;
+    border-radius: 7px;
+
+    background-color: #ffffff;
+    color: var(--top500-grey);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.country-reset-btn:hover,
+.country-reset-btn:focus-visible {
+    border-color: var(--top500-blue);
+
+    background-color: #edf6fd;
+    color: var(--top500-blue);
+}
+
+/* Country analysis results panel */
+
+.country-analysis-panel {
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    background-color: #ffffff;
+}
+
+/* Results header */
+
+.country-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.country-result-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 13px;
+
+    border-radius: 20px;
+
+    background-color: var(--top500-light-blue);
+    color: var(--top500-blue);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+/* Country analysis table */
+
+.country-results-table {
+    width: 100%;
+    min-width: 570px;
+
+    margin-bottom: 0;
+
+    font-size: 14px;
+
+    --bs-table-hover-bg: #eef6fc;
+}
+
+.country-results-table thead th {
+    padding: 15px 16px;
+
+    border-bottom: 1px solid var(--border-color);
+
+    background-color: var(--table-header);
+    color: var(--top500-navy);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+/* Row number column */
+
+.country-results-table thead th:first-child {
+    width: 8%;
+
+    padding-left: 20px;
+}
+
+/* Segment column */
+
+.country-results-table thead th:nth-child(2) {
+    width: 25%;
+}
+
+/* Systems column */
+
+.country-results-table thead th:nth-child(3) {
+    width: 17%;
+
+    background-color: #e9f3fc;
+    color: var(--top500-blue);
+}
+
+/* Percentage column */
+
+.country-results-table thead th:nth-child(4) {
+    width: 50%;
+
+    padding-right: 20px;
+}
+
+.country-results-table thead th i {
+    color: var(--top500-blue);
+}
+
+/* Table body */
+
+.country-results-table tbody td {
+    padding: 16px;
+
+    border-bottom: 1px solid #e9eef3;
+
+    color: var(--top500-charcoal);
+
+    font-size: 14px;
+
+    vertical-align: middle;
+}
+
+.country-results-table tbody td:first-child {
+    padding-left: 20px;
+}
+
+.country-results-table tbody td:last-child {
+    padding-right: 20px;
+}
+
+.country-results-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Row number */
+
+.country-results-table tbody td.country-row-number {
+    color: var(--muted-text);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+/* Segment name */
+
+.country-results-table tbody td.country-segment-name {
+    color: var(--top500-navy);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+/* System count */
+
+.country-results-table tbody td.country-system-count {
+    background-color: #f6faff;
+    color: var(--top500-blue);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+}
+
+/* Percentage visualization */
+
+.country-share-container {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    width: 100%;
+}
+
+.country-share-progress {
+    display: block;
+    flex: 1;
+
+    width: 0;
+    min-width: 0;
+    height: 12px;
+
+    overflow: hidden;
+
+    border: 0;
+    border-radius: 8px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-color: #eaf0f5;
+    accent-color: var(--top500-blue);
+}
+
+/* Chromium progress bar background */
+
+.country-share-progress::-webkit-progress-bar {
+    border-radius: 8px;
+
+    background-color: #eaf0f5;
+}
+
+/* Chromium progress bar value */
+
+.country-share-progress::-webkit-progress-value {
+    border-radius: 8px;
+
+    background-color: var(--top500-blue);
+}
+
+/* Firefox progress bar value */
+
+.country-share-progress::-moz-progress-bar {
+    border-radius: 8px;
+
+    background-color: var(--top500-blue);
+}
+
+/* Percentage value */
+
+.country-share-value {
+    display: inline-block;
+
+    min-width: 65px;
+
+    color: var(--top500-navy);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Total row */
+
+.country-results-table tfoot td {
+    padding: 16px;
+
+    border-top: 1px solid var(--border-color);
+    border-bottom: 0;
+
+    background-color: var(--table-header);
+    color: var(--top500-navy);
+
+    font-size: 14px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.country-results-table tfoot td:first-child {
+    padding-left: 20px;
+}
+
+.country-results-table tfoot td:last-child {
+    padding-right: 20px;
+}
+
+/* Information footer */
+
+.country-table-footer {
+    padding: 15px 20px;
+
+    border-top: 1px solid var(--border-color);
+
+    background-color: #ffffff;
+    color: var(--muted-text);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.country-table-footer i {
+    color: var(--top500-blue);
+
+    font-size: 14px;
+}
+
+/* Initial selection state */
+
+.country-initial-state {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    background-color: #ffffff;
+}
+
+.country-initial-state .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 320px;
+
+    padding: 60px 24px;
+
+    text-align: center;
+}
+
+.country-initial-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    margin-bottom: 22px;
+
+    border-radius: 50%;
+
+    background-color: #eaf4fc;
+    color: var(--top500-blue);
+}
+
+.country-initial-icon i {
+    font-size: 36px;
+}
+
+.country-initial-state h3 {
+    margin-bottom: 10px;
+
+    color: var(--top500-navy);
+
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.country-initial-state p {
+    max-width: 480px;
+
+    margin: 0;
+
+    color: var(--top500-grey);
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Empty results */
+
+.country-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 280px;
+
+    padding: 50px 24px;
+
+    text-align: center;
+}
+
+.country-empty-state>i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+
+    margin-bottom: 20px;
+
+    border-radius: 50%;
+
+    background-color: #eaf4fc;
+    color: var(--top500-blue);
+
+    font-size: 30px;
+}
+
+.country-empty-state h3 {
+    margin-bottom: 10px;
+
+    color: var(--top500-navy);
+
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.country-empty-state p {
+    max-width: 500px;
+
+    margin-bottom: 20px;
+
+    color: var(--top500-grey);
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.country-empty-state .btn {
+    padding: 9px 20px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1199px) {
+    .country-filter-card .card-body {
+        padding: 18px;
+    }
+
+    .country-results-table thead th {
+        padding: 14px;
+    }
+
+    .country-results-table tbody td {
+        padding: 14px;
+    }
+
+    .country-results-table tfoot td {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 767px) {
+    .country-filter-card .card-body {
+        padding: 16px;
+    }
+
+    .country-table-header {
+        gap: 10px;
+    }
+
+    .country-share-container {
+        gap: 12px;
+    }
+
+    .country-share-progress {
+        height: 10px;
+    }
+
+    .country-share-value {
+        min-width: 58px;
+
+        font-size: 13px;
+    }
+
+    .country-table-footer {
+        padding: 14px 16px;
+
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .country-initial-state .card-body {
+        min-height: 280px;
+
+        padding: 40px 20px;
+    }
+
+    .country-initial-icon {
+        width: 64px;
+        height: 64px;
+    }
+
+    .country-initial-icon i {
+        font-size: 30px;
+    }
+
+    .country-initial-state h3 {
+        font-size: 19px;
+    }
+
+    .country-initial-state p {
+        font-size: 14px;
+    }
+
+    .country-result-count {
+        padding: 5px 11px;
+
+        font-size: 12px;
+    }
+
+    .country-empty-state {
+        padding: 40px 20px;
+    }
+
+    .country-empty-state h3 {
+        font-size: 19px;
+    }
+}

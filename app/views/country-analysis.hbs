@@ -27,13 +27,14 @@
 
     <!-- Country analysis filters -->
 
-    <section class="card site-filter-card mb-4">
+    <section class="card country-filter-card mb-4">
 
         <div class="card-body">
 
             <form id="country-analysis-form" class="row g-3 align-items-end" method="GET" action="/country-analysis"
-                hx-get="/country-analysis" hx-trigger="change" hx-target="#country-results" hx-select="#country-results"
-                hx-swap="outerHTML" hx-push-url="true" hx-sync="#country-analysis-page:replace"
+                hx-get="/country-analysis" hx-trigger="change, submit" hx-target="#country-results"
+                hx-select="#country-results" hx-swap="outerHTML" hx-push-url="true"
+                hx-sync="#country-analysis-page:replace"
                 hx-on::before-request="document.getElementById('country-error').hidden = true"
                 hx-on::response-error="document.getElementById('country-error').hidden = false"
                 hx-on::send-error="document.getElementById('country-error').hidden = false">
@@ -113,7 +114,7 @@
                     <a id="countryResetButton" href="/country-analysis" hx-get="/country-analysis"
                         hx-target="#country-analysis-page" hx-select="#country-analysis-page" hx-swap="outerHTML"
                         hx-push-url="true" hx-sync="#country-analysis-page:replace"
-                        class="btn btn-outline-secondary site-reset-btn">
+                        class="btn btn-outline-secondary country-reset-btn">
 
                         <i class="bi bi-arrow-counterclockwise me-1"></i>
 
@@ -122,6 +123,18 @@
                     </a>
 
                 </div>
+
+                <!-- JavaScript fallback -->
+
+                <noscript>
+
+                    <button type="submit" class="btn btn-primary">
+
+                        Show Results
+
+                    </button>
+
+                </noscript>
 
             </form>
 
@@ -144,13 +157,14 @@
 
     <div aria-live="polite">
 
-        <section id="country-results" class="card {{#if ready}}dashboard-panel{{else}}site-initial-state{{/if}}">
+        <section id="country-results"
+            class="card {{#if ready}}dashboard-panel country-analysis-panel{{else}}country-initial-state{{/if}}">
 
             {{#if ready}}
 
             <!-- Results header -->
 
-            <div class="card-header segment-table-header">
+            <div class="card-header country-table-header">
 
                 <div>
 
@@ -170,7 +184,7 @@
 
                 </div>
 
-                <span class="segment-result-count">
+                <span class="country-result-count">
 
                     {{total}} systems
 
@@ -180,11 +194,11 @@
 
             {{#if rows}}
 
-            <!-- Segment distribution table -->
+            <!-- Country distribution table -->
 
             <div class="table-responsive">
 
-                <table class="table table-hover align-middle segment-results-table mb-0">
+                <table class="table table-hover align-middle country-results-table mb-0">
 
                     <thead>
 
@@ -210,7 +224,7 @@
 
                             </th>
 
-                            <th scope="col" class="w-50">
+                            <th scope="col">
 
                                 Share of Country Total
 
@@ -226,38 +240,44 @@
 
                         <tr>
 
-                            <td class="text-center">
+                            <!-- Row number -->
+
+                            <td class="text-center country-row-number">
 
                                 {{number}}
 
                             </td>
 
-                            <td class="fw-semibold">
+                            <!-- Segment name -->
+
+                            <td class="country-segment-name">
 
                                 {{segment}}
 
                             </td>
 
-                            <td class="text-end numeric-cell segment-count-cell">
+                            <!-- Total systems -->
+
+                            <td class="text-end country-system-count">
 
                                 {{systems}}
 
                             </td>
 
+                            <!-- Percentage visualization -->
+
                             <td>
 
-                                <div class="d-flex align-items-center gap-3">
+                                <div class="country-share-container">
 
-                                    <div class="progress flex-grow-1" aria-hidden="true"
-                                        style="height: 12px; border-radius: 8px; background-color: #eaf0f5;">
+                                    <progress class="country-share-progress" value="{{share}}" max="100"
+                                        aria-label="{{segment}} share of country total">
 
-                                        <div class="progress-bar"
-                                            style="width: {{share}}%; background-color: #1769aa; border-radius: 8px;">
-                                        </div>
+                                        {{share}}%
 
-                                    </div>
+                                    </progress>
 
-                                    <span class="numeric-cell text-end fw-semibold" style="min-width: 65px;">
+                                    <span class="country-share-value">
 
                                         {{share}}%
 
@@ -307,7 +327,7 @@
 
             <!-- Information footer -->
 
-            <div class="segment-table-footer">
+            <div class="country-table-footer">
 
                 <i class="bi bi-info-circle me-1"></i>
 
@@ -320,9 +340,9 @@
 
             {{else}}
 
-            <!-- No matching records -->
+            <!-- Empty results -->
 
-            <div class="site-empty-state">
+            <div class="country-empty-state">
 
                 <i class="bi bi-search"></i>
 
@@ -362,7 +382,7 @@
 
             <div class="card-body">
 
-                <div class="site-initial-icon">
+                <div class="country-initial-icon">
 
                     <i class="bi bi-globe2"></i>
 

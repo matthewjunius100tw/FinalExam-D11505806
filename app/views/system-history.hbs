@@ -1,0 +1,174 @@
+<div id="history-page">
+
+    <!-- Page heading -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <h2 class="page-title">
+
+                <i class="bi bi-clock-history me-2"></i>
+
+                System History
+
+            </h2>
+
+            <p class="page-description">
+
+                Track a supercomputer's ranking and performance
+                across historical TOP500 publications.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- System history filters -->
+
+    <section class="card history-filter-card mb-4">
+
+        <div class="card-body">
+
+            <form id="history-filter-form" class="row g-3 align-items-end" method="GET" action="/system-history"
+                hx-get="/system-history" hx-trigger="submit" hx-target="#history-results" hx-swap="innerHTML"
+                hx-sync="this:replace" hx-replace-url="true">
+
+                <!-- System ID search -->
+
+                <div class="col-12 col-md-9 col-xl-10">
+
+                    <label class="form-label" for="history-id">
+
+                        <i class="bi bi-pc-display me-1"></i>
+
+                        System ID
+
+                    </label>
+
+                    <div class="history-search-wrapper">
+
+                        <div class="history-search-input">
+
+                            <i class="bi bi-search history-search-icon" aria-hidden="true">
+                            </i>
+
+                            <input id="history-id" class="form-control" name="system_id" type="text" value="{{id}}"
+                                inputmode="numeric" autocomplete="off" maxlength="6" role="combobox"
+                                aria-autocomplete="list" aria-controls="history-options" aria-expanded="false"
+                                placeholder="Search or select a six-digit System ID">
+
+                            <button id="history-dropdown-toggle" class="history-dropdown-toggle" type="button"
+                                aria-label="Show available System IDs" aria-controls="history-options"
+                                aria-expanded="false">
+
+                                <i class="bi bi-chevron-down"></i>
+
+                            </button>
+
+                        </div>
+
+                        <!-- Custom searchable dropdown -->
+
+                        <div id="history-options" class="history-options" role="listbox"
+                            aria-label="Matching System IDs" hidden>
+                        </div>
+
+                    </div>
+
+                    <!-- System ID data source -->
+
+                    <datalist id="history-systems">
+
+                        {{#each systems}}
+
+                        <option value="{{system_id}}"></option>
+
+                        {{/each}}
+
+                    </datalist>
+
+                </div>
+
+                <!-- Reset button -->
+
+                <div class="col-12 col-md-3 col-xl-2">
+
+                    <a id="history-reset" href="/system-history" class="btn btn-outline-secondary history-reset-btn">
+
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+                        Reset
+
+                    </a>
+
+                </div>
+
+                <!-- JavaScript fallback -->
+
+                <noscript>
+
+                    <button type="submit" class="btn btn-primary">
+
+                        Show History
+
+                    </button>
+
+                </noscript>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Error notification -->
+
+    <div id="history-error" class="alert alert-danger" role="alert" hidden>
+
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+        System history could not be updated.
+        Please try again.
+
+    </div>
+
+    <!-- Incomplete search instructions -->
+
+    <div id="history-hint" class="card history-initial-state" role="status" hidden>
+
+        <div class="card-body">
+
+            <div class="history-initial-icon">
+
+                <i class="bi bi-search"></i>
+
+            </div>
+
+            <h3>
+
+                Search for a supercomputer
+
+            </h3>
+
+            <p>
+
+                Enter all six digits or select a matching
+                System ID from the available suggestions.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Dynamic system history results -->
+
+    <div id="history-results" aria-live="polite">
+
+        {{> system-history-results}}
+
+    </div>
+
+</div>

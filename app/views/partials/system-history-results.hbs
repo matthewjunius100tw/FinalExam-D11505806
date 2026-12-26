@@ -1,0 +1,636 @@
+{{#if latest}}
+
+<!-- System information -->
+
+<section class="card dashboard-panel history-profile mb-4">
+
+    <div class="card-header history-profile-header">
+
+        <div>
+
+            <h3>
+
+                <i class="bi bi-pc-display me-2"></i>
+
+                System Information
+
+            </h3>
+
+            <div class="panel-description">
+
+                Latest recorded specifications · {{latest.label}}
+
+            </div>
+
+        </div>
+
+        <span class="history-system-badge">
+
+            System ID · {{id}}
+
+        </span>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- Computer description -->
+
+        <div class="history-computer-description">
+
+            {{#if latest.computer_description}}
+
+            {{latest.computer_description}}
+
+            {{else}}
+
+            Computer description unavailable.
+
+            {{/if}}
+
+        </div>
+
+        <!-- System information details -->
+
+        <dl class="history-profile-details">
+
+            <!-- Manufacturer -->
+
+            <div class="history-profile-item">
+
+                <dt>
+
+                    <i class="bi bi-gear-fill me-1"></i>
+
+                    Manufacturer
+
+                </dt>
+
+                <dd>
+
+                    {{#if latest.manufacturer_name}}
+
+                    {{latest.manufacturer_name}}
+
+                    {{else}}
+
+                    —
+
+                    {{/if}}
+
+                </dd>
+
+            </div>
+
+            <!-- Hosting site -->
+
+            <div class="history-profile-item">
+
+                <dt>
+
+                    <i class="bi bi-buildings me-1"></i>
+
+                    Hosting Site
+
+                </dt>
+
+                <dd>
+
+                    {{#if latest.site_name}}
+
+                    {{latest.site_name}}
+
+                    {{else}}
+
+                    —
+
+                    {{/if}}
+
+                </dd>
+
+            </div>
+
+            <!-- Segment -->
+
+            <div class="history-profile-item">
+
+                <dt>
+
+                    <i class="bi bi-pie-chart me-1"></i>
+
+                    Segment
+
+                </dt>
+
+                <dd>
+
+                    {{#if latest.segment_name}}
+
+                    {{latest.segment_name}}
+
+                    {{else}}
+
+                    —
+
+                    {{/if}}
+
+                </dd>
+
+            </div>
+
+            <!-- Country -->
+
+            <div class="history-profile-item">
+
+                <dt>
+
+                    <i class="bi bi-globe2 me-1"></i>
+
+                    Country
+
+                </dt>
+
+                <dd>
+
+                    {{#if latest.country_name}}
+
+                    {{latest.country_name}}
+
+                    {{else}}
+
+                    —
+
+                    {{/if}}
+
+                </dd>
+
+            </div>
+
+        </dl>
+
+    </div>
+
+</section>
+
+<!-- Summary cards -->
+
+<div class="row g-3 mb-4">
+
+    <!-- Total appearances -->
+
+    <div class="col-12 col-md-4">
+
+        <div class="card history-summary-card h-100">
+
+            <div class="card-body">
+
+                <div class="history-summary-heading">
+
+                    <i class="bi bi-journal-text"></i>
+
+                    Appearances
+
+                </div>
+
+                <div class="history-summary-value">
+
+                    {{count}}
+
+                    <span class="history-summary-unit">
+
+                        / {{total}}
+
+                    </span>
+
+                </div>
+
+                <div class="history-summary-caption">
+
+                    First recorded · {{first.label}}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Best ranking -->
+
+    <div class="col-12 col-md-4">
+
+        <div class="card history-summary-card h-100">
+
+            <div class="card-body">
+
+                <div class="history-summary-heading">
+
+                    <i class="bi bi-trophy-fill"></i>
+
+                    Best Rank
+
+                </div>
+
+                <div class="history-summary-value">
+
+                    #{{best.rank}}
+
+                </div>
+
+                <div class="history-summary-caption">
+
+                    First achieved · {{best.label}}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Last recorded ranking -->
+
+    <div class="col-12 col-md-4">
+
+        <div class="card history-summary-card h-100">
+
+            <div class="card-body">
+
+                <div class="history-summary-heading">
+
+                    <i class="bi bi-clock-history"></i>
+
+                    Last Recorded Rank
+
+                </div>
+
+                <div class="history-summary-value">
+
+                    #{{latest.rank}}
+
+                </div>
+
+                <div class="history-summary-caption">
+
+                    Latest appearance · {{latest.label}}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Historical charts -->
+
+<div id="history-charts" class="row g-4 mb-4" data-series="{{chart}}">
+
+    <!-- Ranking History -->
+
+    <div class="col-12 col-xl-6">
+
+        <section class="card dashboard-panel history-chart-panel h-100">
+
+            <div class="card-header">
+
+                <h3>
+
+                    <i class="bi bi-graph-up-arrow me-2"></i>
+
+                    Ranking History
+
+                </h3>
+
+                <div class="panel-description">
+
+                    Historical ranking positions with
+                    the highest rank displayed at the top.
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="history-chart-container">
+
+                    <canvas id="history-rank" role="img" aria-label="Historical ranking positions by publication">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Performance History -->
+
+    <div class="col-12 col-xl-6">
+
+        <section class="card dashboard-panel history-chart-panel h-100">
+
+            <div class="card-header">
+
+                <h3>
+
+                    <i class="bi bi-speedometer2 me-2"></i>
+
+                    Performance History
+
+                </h3>
+
+                <div class="panel-description">
+
+                    Historical Rmax and Rpeak performance
+                    across ranking publications.
+
+                </div>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="history-chart-container">
+
+                    <canvas id="history-speed" role="img" aria-label="Historical Rmax and Rpeak performance">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<!-- Publication history -->
+
+<section class="card dashboard-panel history-table-panel">
+
+    <div class="card-header history-table-header">
+
+        <div>
+
+            <h3>
+
+                <i class="bi bi-table me-2"></i>
+
+                Publication History
+
+            </h3>
+
+            <div class="panel-description">
+
+                Ranking changes compared with the
+                immediately preceding publication.
+
+            </div>
+
+        </div>
+
+        <span class="history-result-count">
+
+            {{total}} publications
+
+        </span>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle history-table mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col" aria-sort="descending">
+
+                        Publication
+
+                        <i class="bi bi-sort-down ms-1"></i>
+
+                    </th>
+
+                    <th scope="col" class="text-end">
+
+                        Rank
+
+                    </th>
+
+                    <th scope="col" class="text-center">
+
+                        Change
+
+                    </th>
+
+                    <th scope="col" class="text-end">
+
+                        Cores
+
+                    </th>
+
+                    <th scope="col" class="text-end">
+
+                        Rmax (TFlop/s)
+
+                    </th>
+
+                    <th scope="col" class="text-end">
+
+                        Rpeak (TFlop/s)
+
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {{#each rows}}
+
+                <tr>
+
+                    <!-- Publication -->
+
+                    <td class="history-publication">
+
+                        {{label}}
+
+                    </td>
+
+                    {{#if listed}}
+
+                    <!-- Ranking position -->
+
+                    <td class="text-end history-position">
+
+                        #{{rank}}
+
+                    </td>
+
+                    <!-- Ranking movement -->
+
+                    <td class="text-center">
+
+                        <span class="history-change-badge {{tone}}">
+
+                            {{movement}}
+
+                        </span>
+
+                    </td>
+
+                    <!-- Total cores -->
+
+                    <td class="text-end history-numeric">
+
+                        {{cores}}
+
+                    </td>
+
+                    <!-- Rmax -->
+
+                    <td class="text-end history-numeric">
+
+                        {{measured}}
+
+                    </td>
+
+                    <!-- Rpeak -->
+
+                    <td class="text-end history-numeric">
+
+                        {{peak}}
+
+                    </td>
+
+                    {{else}}
+
+                    <!-- Missing publication -->
+
+                    <td colspan="5" class="history-not-listed">
+
+                        <span class="history-not-listed-badge">
+
+                            <i class="bi bi-dash-circle me-1"></i>
+
+                            Not listed
+
+                        </span>
+
+                    </td>
+
+                    {{/if}}
+
+                </tr>
+
+                {{/each}}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Information footer -->
+
+    <div class="history-table-footer">
+
+        <i class="bi bi-info-circle me-1"></i>
+
+        An upward arrow indicates an improved ranking.
+        A downward arrow indicates a lower ranking.
+        A dash indicates that no comparison is available.
+        Chart gaps represent publications without a recorded ranking.
+
+    </div>
+
+</section>
+
+{{else}}
+
+{{#if message}}
+
+<!-- Invalid or unavailable System ID -->
+
+<section class="card history-empty-state">
+
+    <div class="card-body">
+
+        <div class="history-empty-icon">
+
+            <i class="bi bi-search"></i>
+
+        </div>
+
+        <h3>
+
+            {{message}}
+
+        </h3>
+
+        <p>
+
+            Please enter another six-digit System ID
+            or select an available system from the dropdown.
+
+        </p>
+
+        <a href="/system-history" class="btn btn-primary">
+
+            <i class="bi bi-arrow-counterclockwise me-1"></i>
+
+            Reset Search
+
+        </a>
+
+    </div>
+
+</section>
+
+{{else}}
+
+<!-- Initial selection state -->
+
+<section class="card history-initial-state">
+
+    <div class="card-body">
+
+        <div class="history-initial-icon">
+
+            <i class="bi bi-clock-history"></i>
+
+        </div>
+
+        <h3>
+
+            Select a system to explore its history
+
+        </h3>
+
+        <p>
+
+            Search or select a System ID from the field above
+            to explore its historical rankings, performance,
+            and publication records.
+
+        </p>
+
+    </div>
+
+</section>
+
+{{/if}}
+
+{{/if}}

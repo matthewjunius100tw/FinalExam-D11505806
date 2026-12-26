@@ -191,6 +191,12 @@ app.use(
     rankingExplorerRoutes
 );
 
+// System History
+app.use(
+    "/system-history",
+    require("./routes/systemHistoryRoutes")
+);
+
 // Application health
 app.get("/health", async (req, res) => {
     try {

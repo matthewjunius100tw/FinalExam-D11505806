@@ -9,107 +9,144 @@
 
     <title>{{title}} | TOP500 Explorer</title>
 
+
     <!-- Bootstrap -->
 
     <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+
 
     <!-- Bootstrap Icons -->
 
     <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
 
+
     <!-- Global styles -->
 
     <link rel="stylesheet" href="/css/style.css">
+
 
     <!-- Regional Performance -->
 
     <link rel="stylesheet" href="/css/regional-performance.css">
 
+
     <!-- Segment Distribution -->
 
     <link rel="stylesheet" href="/css/segment-distribution.css">
+
 
     <!-- Site Directory -->
 
     <link rel="stylesheet" href="/css/site-directory.css">
 
+
     <!-- Country Analysis -->
 
     <link rel="stylesheet" href="/css/country-analysis.css">
+
 
     <!-- Ranking Explorer -->
 
     <link rel="stylesheet" href="/css/ranking-explorer.css">
 
+
     <!-- System History -->
 
     <link rel="stylesheet" href="/css/system-history.css?v=2">
+
+
+    <!-- Supercomputer Comparison -->
+
+    {{#if activeCompare}}
+
+    <link rel="stylesheet" href="/css/comparison.css">
+
+    {{/if}}
+
 
     <!-- Bootstrap JavaScript -->
 
     <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js" defer>
     </script>
 
+
     <!-- HTMX -->
 
     <script src="/vendor/htmx/htmx.min.js" defer>
     </script>
+
 
     <!-- Chart.js -->
 
     <script src="/vendor/chartjs/chart.umd.js" defer>
     </script>
 
+
     <!-- Dashboard -->
 
     <script src="/js/dashboard.js" defer>
     </script>
+
 
     <!-- Regional Performance -->
 
     <script src="/js/regional-performance.js" defer>
     </script>
 
+
     <!-- Segment Distribution -->
 
     <script src="/js/segment-distribution.js" defer>
     </script>
+
 
     <!-- Site Directory -->
 
     <script src="/js/site-directory.js" defer>
     </script>
 
+
     <!-- System History -->
 
     <script src="/js/system-history.js?v=2" defer>
     </script>
 
+
     <!-- Country Analysis -->
 
-    <script
-        src="/js/country-analysis.js"
-        defer>
+    <script src="/js/country-analysis.js" defer>
     </script>
+
 
     <!-- Ranking Explorer -->
 
-    <script
-        src="/js/ranking-explorer.js"
-        defer>
+    <script src="/js/ranking-explorer.js" defer>
     </script>
 
+
+    <!-- Supercomputer Comparison -->
+
+    {{#if activeCompare}}
+
+    <script src="/js/comparison.js" defer>
+    </script>
+
+    {{/if}}
+
 </head>
+
 
 <body>
 
     {{> navbar}}
+
 
     <main id="main" class="workspace-content">
 
         {{{body}}}
 
     </main>
+
 
     {{> footer}}
 

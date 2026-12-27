@@ -20,6 +20,7 @@
 
         </a>
 
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
             aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
 
@@ -27,9 +28,11 @@
 
         </button>
 
+
         <div class="collapse navbar-collapse" id="navbarContent">
 
             <ul class="navbar-nav me-auto workspace-menu">
+
 
                 <!-- Home -->
 
@@ -46,6 +49,7 @@
 
                 </li>
 
+
                 <!-- Regional Performance -->
 
                 <li class="nav-item">
@@ -60,6 +64,7 @@
                     </a>
 
                 </li>
+
 
                 <!-- Segment Distribution -->
 
@@ -76,6 +81,7 @@
 
                 </li>
 
+
                 <!-- Site Directory -->
 
                 <li class="nav-item">
@@ -90,6 +96,7 @@
                     </a>
 
                 </li>
+
 
                 <!-- Country Analysis -->
 
@@ -106,6 +113,7 @@
 
                 </li>
 
+
                 <!-- Ranking Explorer -->
 
                 <li class="nav-item">
@@ -121,14 +129,13 @@
 
                 </li>
 
+
                 <!-- System History -->
 
                 <li class="nav-item">
 
-                    <a
-                        class="nav-link {{#if activeHistory}}active{{/if}}"
-                        href="/system-history"
-                        {{#if activeHistory}}aria-current="page"{{/if}}>
+                    <a class="nav-link {{#if activeHistory}}active{{/if}}" href="/system-history" {{#if
+                        activeHistory}}aria-current="page" {{/if}}>
 
                         <i class="bi bi-clock-history"></i>
 
@@ -137,6 +144,23 @@
                     </a>
 
                 </li>
+
+
+                <!-- Supercomputer Comparison -->
+
+                <li class="nav-item">
+
+                    <a class="nav-link {{#if activeCompare}}active{{/if}}" href="/compare" {{#if
+                        activeCompare}}aria-current="page" {{/if}}>
+
+                        <i class="bi bi-arrow-left-right"></i>
+
+                        Compare
+
+                    </a>
+
+                </li>
+
 
             </ul>
 

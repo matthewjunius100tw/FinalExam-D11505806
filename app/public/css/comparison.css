@@ -1,0 +1,336 @@
+/* Supercomputer Comparison */
+
+
+/* System selection headings */
+
+#cmp legend {
+    font-size: 1.1rem;
+    font-weight: 700;
+
+    color: var(--top500-navy);
+
+    margin-bottom: 16px;
+}
+
+#cmp legend i {
+    color: var(--top500-blue);
+}
+
+
+/* Filter labels */
+
+#cmp label {
+    font-size: .93rem;
+    font-weight: 600;
+
+    color: var(--top500-navy);
+
+    margin-bottom: 6px;
+}
+
+#cmp label i {
+    color: var(--top500-blue);
+
+    margin-right: 5px;
+}
+
+
+/* Input controls */
+
+#cmp input,
+#cmp select,
+#cmp .btn {
+    min-height: 42px;
+
+    font-size: .95rem;
+}
+
+#cmp input,
+#cmp select {
+    border-radius: 6px;
+}
+
+#cmp input:focus,
+#cmp select:focus {
+    border-color: var(--top500-blue);
+
+    box-shadow:
+        0 0 0 3px rgba(23, 105, 170, .12);
+}
+
+#cmp input:disabled,
+#cmp select:disabled {
+    background-color: #f0f3f6;
+
+    color: #84919e;
+
+    cursor: not-allowed;
+}
+
+
+/* Reset button */
+
+#cmp .btn-outline-secondary {
+    border-color: #ced6de;
+
+    color: var(--top500-grey);
+
+    background-color: white;
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 6px;
+}
+
+#cmp .btn-outline-secondary:hover {
+    background-color: #f1f5f9;
+
+    border-color: #aab9c8;
+
+    color: var(--top500-navy);
+}
+
+
+/* Initial empty state */
+
+#cmp .cmp-icon {
+    width: 76px;
+    height: 76px;
+
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    margin: 15px auto 22px;
+
+    background-color: #eaf5fc;
+
+    color: var(--top500-blue);
+
+    font-size: 32px;
+}
+
+#cmp .h4 {
+    font-size: 1.45rem;
+
+    font-weight: 600;
+
+    color: var(--top500-navy);
+
+    margin-bottom: 10px;
+}
+
+
+/* Comparison table */
+
+#cmp table {
+    width: 100%;
+
+    table-layout: fixed;
+
+    min-width: 740px;
+}
+
+#cmp td,
+#cmp th {
+    padding: 14px 18px;
+
+    white-space: normal;
+
+    overflow-wrap: anywhere;
+
+    vertical-align: middle;
+
+    border-color: var(--border-color);
+
+    font-size: .95rem;
+}
+
+#cmp th {
+    background-color: var(--table-header);
+
+    color: var(--top500-navy);
+
+    font-weight: 600;
+}
+
+#cmp thead th {
+    padding-top: 16px;
+    padding-bottom: 16px;
+
+    vertical-align: middle;
+}
+
+#cmp tbody td {
+    color: var(--top500-charcoal);
+}
+
+#cmp tbody tr:hover td {
+    background-color: #edf6fc;
+}
+
+#cmp tbody tr:last-child td,
+#cmp tbody tr:last-child th {
+    border-bottom: none;
+}
+
+
+/* System history links */
+
+#cmp tbody a {
+    color: var(--top500-blue);
+
+    font-weight: 600;
+}
+
+#cmp tbody a:hover {
+    text-decoration: underline;
+}
+
+
+/* Reference badge */
+
+#cmp .badge {
+    margin-left: 6px;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: .75rem;
+
+    font-weight: 600;
+}
+
+#cmp .badge.text-bg-primary {
+    background-color:
+        var(--top500-light-blue) !important;
+
+    color:
+        var(--top500-blue) !important;
+}
+
+
+/* Numerical comparison */
+
+#cmp td strong {
+    color: var(--top500-navy);
+
+    font-weight: 600;
+}
+
+#cmp small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: var(--top500-blue);
+
+    font-size: .85rem;
+
+    font-weight: 500;
+}
+
+
+/* Comparison charts */
+
+#cmp .cmp-chart {
+    position: relative;
+
+    width: 100%;
+    height: 320px;
+
+    padding: 16px;
+}
+
+#cmp .cmp-chart canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+
+/* Table information footer */
+
+#cmp .card-footer {
+    background-color: white;
+
+    font-size: .9rem;
+
+    padding: 16px 20px;
+
+    border-top:
+        1px solid var(--border-color);
+}
+
+#cmp .card-footer i {
+    color: var(--top500-blue);
+}
+
+
+/* HTMX request */
+
+#cmp.htmx-request {
+    cursor: progress;
+}
+
+
+/* Tablet layout */
+
+@media (max-width: 991.98px) {
+
+    #cmp fieldset+fieldset {
+        margin-top: 22px;
+    }
+
+    #cmp .cmp-chart {
+        height: 300px;
+    }
+
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 575.98px) {
+
+    #cmp legend {
+        font-size: 1rem;
+    }
+
+    #cmp .btn {
+        width: 100%;
+    }
+
+    #cmp #ref {
+        width: 100% !important;
+    }
+
+    #cmp td,
+    #cmp th {
+        padding: 12px;
+    }
+
+    #cmp .cmp-chart {
+        height: 280px;
+
+        padding: 12px;
+    }
+
+    #cmp .h4 {
+        font-size: 1.2rem;
+    }
+
+    #cmp .cmp-icon {
+        width: 64px;
+        height: 64px;
+
+        font-size: 28px;
+    }
+
+}

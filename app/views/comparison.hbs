@@ -1,0 +1,215 @@
+<div class="page-heading">
+
+    <div>
+
+        <h2 class="page-title">
+
+            <i class="bi bi-arrow-left-right me-2"></i>
+
+            Supercomputer Comparison
+
+        </h2>
+
+        <p class="page-description">
+
+            Compare two or three systems from the same
+            or different TOP500 publications.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Comparison error message -->
+
+<div id="cmp-error" class="alert alert-danger" role="alert" hidden>
+
+    Could not update the comparison.
+    Check your selections and try again.
+
+    <a href="/compare">
+
+        Reset
+
+    </a>
+
+</div>
+
+
+<!-- Comparison filters -->
+
+<form id="cmp" method="get" action="/compare" hx-get="/compare" hx-select="#cmp" hx-target="this" hx-swap="outerHTML"
+    hx-replace-url="true" hx-sync="this:replace">
+
+    <section class="card p-3 p-lg-4 mb-4">
+
+        <div class="row g-3">
+
+            {{#each slots}}
+
+            <fieldset class="col-lg-4">
+
+                <legend>
+
+                    <i class="bi bi-pc-display me-1"></i>
+
+                    System {{key}}
+
+                </legend>
+
+
+                <!-- Ranking publication -->
+
+                <label for="list{{key}}">
+
+                    <i class="bi bi-calendar3"></i>
+
+                    Ranking Publication
+
+                </label>
+
+                <select id="list{{key}}" name="list{{key}}" class="form-select mb-3">
+
+                    <option value="">
+
+                        Select a publication
+
+                    </option>
+
+                    {{#each lists}}
+
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>
+
+                        {{label}}
+
+                    </option>
+
+                    {{/each}}
+
+                </select>
+
+
+                <!-- System ID dropdown -->
+
+                <label for="id{{key}}">
+
+                    <i class="bi bi-list-ol"></i>
+
+                    System ID
+
+                </label>
+
+                <select id="id{{key}}" name="id{{key}}" class="form-select" {{#unless list}}disabled{{/unless}}>
+
+                    <option value="">
+
+                        Select a system
+
+                    </option>
+
+                    {{#each options}}
+
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>
+
+                        {{text}}
+
+                    </option>
+
+                    {{/each}}
+
+                </select>
+
+            </fieldset>
+
+            {{/each}}
+
+        </div>
+
+
+        <!-- Reference selection and Reset -->
+
+        <div class="d-flex gap-3 align-items-center
+            flex-wrap mt-4">
+
+            <label for="ref">
+
+                <i class="bi bi-bullseye"></i>
+
+                Reference
+
+            </label>
+
+            <select id="ref" name="ref" class="form-select w-auto me-auto" {{#unless ready}}disabled{{/unless}}>
+
+                {{#if ready}}
+
+                {{#each chosen}}
+
+                <option value="{{key}}" {{#if reference}}selected{{/if}}>
+
+                    System {{key}} · {{id}}
+
+                </option>
+
+                {{/each}}
+
+                {{else}}
+
+                <option value="">
+
+                    Select two systems
+
+                </option>
+
+                {{/if}}
+
+            </select>
+
+
+            <a href="/compare" class="btn btn-outline-secondary px-5">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Comparison results -->
+
+    {{#if ready}}
+
+    {{> comparison-results}}
+
+    {{else}}
+
+    <!-- Initial state -->
+
+    <section class="card text-center py-5 px-3">
+
+        <i class="bi bi-arrow-left-right cmp-icon"></i>
+
+        <h3 class="h4">
+
+            Select two systems to compare
+
+        </h3>
+
+        <p class="mb-0 text-secondary">
+
+            To compare one system over time,
+            select its ID in two different publications.
+
+        </p>
+
+    </section>
+
+    {{/if}}
+
+</form>

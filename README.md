@@ -1,32 +1,50 @@
 # TOP500 Explorer
-## Software Engineering in Construction Information Systems - Final Exam
 
-| Information | Description |
-|---|---|
-| Student Name | Ambrosius Matthew Junius Reynaldo |
-| Student ID | D11505806 |
-| University | National Taiwan University of Science and Technology |
-| Repository | FinalExam-D11505806 |
+**Software Engineering in Construction Information Systems · Final Exam**<br>
+Ambrosius Matthew Junius Reynaldo · **D11505806**<br>
+National Taiwan University of Science and Technology
+
+Explore 9,000 ranking records from 18 TOP500 publications. Start with a global overview, find a system by rank, follow its history, or compare its recorded specifications across publications.
+
+## Quick Start
+
+Install Git and start Docker Desktop with Linux containers, or use Docker Engine with Docker Compose v2. The first build needs internet access. Make sure local port 3000 is available.
+
+Open a terminal **inside an empty folder** and run these two commands. The final dot clones the repository into the current folder.
+
+```bash
+git clone https://github.com/matthewjunius100tw/FinalExam-D11505806.git .
+docker compose up
+```
+
+Leave the terminal open. When the web service prints `MySQL connection successful.`, open **[TOP500 Explorer](http://localhost:3000/)**. The [health endpoint](http://localhost:3000/health) should report `"database":"connected"`.
+
+Docker installs the dependencies during the build. On first startup, MySQL creates the database and imports the bundled dataset automatically. No separate Node.js or MySQL installation, manual SQL import or environment file is required.
+
+**Already cloned the repository?** Run `docker compose up` from the folder containing [compose.yaml](compose.yaml).
+
+## Table of Contents
+
+1. [Project Overview](#1-project-overview)
+2. [Dataset Description](#2-dataset-description)
+3. [Software Requirements](#3-software-requirements)
+4. [Database Design and Normalization](#4-database-design-and-normalization)
+5. [Database Implementation and ETL](#5-database-implementation-and-etl)
+6. [Application Features](#6-application-features)
 
 ## 1. Project Overview
 
-TOP500 Explorer is a three-tier web application designed to explore
-and analyze historical TOP500 supercomputer rankings. The project
-covers database design, normalization, SQL-based data processing,
-web application development, and containerized deployment.
+TOP500 Explorer is a read-only web application for investigating historical supercomputer rankings. Its eight pages consist of a dashboard, five required features and two additional features.
 
-The application enables users to investigate the computational
-performance, geographical distribution, usage segments, hosting
-sites, and historical rankings of supercomputers.
+A **System ID** identifies a supercomputer across publications. A **System ID and publication together** identify a specific ranking record. This distinction lets the application track a system over time while preserving the specifications reported in each publication.
 
-The project uses MySQL for database management, Express.js for
-application logic, and HTML, CSS, and HTMX for the presentation
-layer. Docker Compose provides a reproducible environment for
-running the application and database.
+For a short demonstration, open **Rankings**, select November 2025 and expand rank 1. Follow **View history** to examine System 180307, then use **Compare** to compare that record with System 180047.
 
 ## 2. Dataset Description
 
 ### 2.1 Dataset Overview
+
+The application uses the bundled dataset and does not download new TOP500 releases.
 
 The original dataset contains historical TOP500 supercomputer
 rankings published twice annually in June and November. Each
@@ -90,17 +108,16 @@ hardware configurations.
 
 ## 3. Software Requirements
 
-The application is designed to support the following functional
-requirements.
-
-| No. | Feature | Description |
-|---:|---|---|
-| 1 | Regional Performance Analysis | Display ordered average Rmax values across regions and ranking publications. |
-| 2 | Segment Distribution | Display the number of supercomputers in each segment for a selected publication in descending order. |
-| 3 | Site Identification | Display the hosting sites located in a selected country. |
-| 4 | Country and Segment Analysis | Display the ordered number of supercomputers in each segment for a selected country and publication. |
-| 5 | Rank Range Search | Search for supercomputers within a user-defined ranking range for a selected publication. |
-| 6 | Historical Performance Analysis | Examine changes in the ranking and computational performance of a selected supercomputer across publications. |
+| No. | Classification | Page | User task |
+|---:|---|---|---|
+| — | Supporting | [Home](#61-home-dashboard) | Review the selected publication and global trends. |
+| 1 | Required | [Regional Performance](#62-regional-performance) | Order regional averages of Rmax by publication. |
+| 2 | Required | [Segments](#63-segment-distribution) | List segment counts in descending order for one publication. |
+| 3 | Required | [Sites](#64-site-directory) | Identify hosting sites in a selected country. |
+| 4 | Required | [Countries](#65-country-analysis) | Order segment counts for a selected country and publication. |
+| 5 | Required | [Rankings](#66-ranking-explorer) | Find systems within an inclusive rank range for a publication. |
+| 6 | Additional | [History](#67-system-history) | Track an individual system across publications. |
+| 7 | Additional | [Compare](#68-supercomputer-comparison) | Compare two or three records against a selectable reference. |
 
 ## 4. Database Design and Normalization
 
@@ -224,19 +241,7 @@ loading, and integrity validation are performed using SQL.
 
 The complete executable SQL script is available in [etl.sql](etl.sql).
 
-### 5.1 Database Environment
-
-| Parameter | Configuration |
-|---|---|
-| Database Management System | MySQL 8.4 |
-| Database Name | `top500_db` |
-| Development Container | `top500-db` |
-| Host Port | `3308` |
-| Container Port | `3306` |
-| Character Set | `utf8mb4` |
-| Source Dataset | `data/data.tsv` |
-
-### 5.2 ETL Process
+### 5.1 ETL Process
 
 The ETL process consists of the following stages.
 
@@ -251,7 +256,7 @@ The ETL process consists of the following stages.
 7. Validate database completeness and integrity.
 8. Remove temporary staging and validation tables.
 
-### 5.3 Data Transformation Rules
+### 5.2 Data Transformation Rules
 
 The following transformations standardize equivalent values
 identified in the original dataset.
@@ -289,7 +294,7 @@ Rmax values exceeding Rpeak. These observations are retained and
 reported during validation because the source dataset provides
 insufficient information to establish corrected measurements.
 
-### 5.4 SQL Statements
+### 5.3 SQL Statements
 
 The following SQL statements implement the database schema and
 the complete ETL process. Each statement is accompanied by a
@@ -1288,7 +1293,7 @@ DROP TEMPORARY TABLE IF EXISTS staging_top500;
 
 </details>
 
-### 5.5 Database Validation
+### 5.4 Database Validation
 
 The normalized database is validated against the original dataset
 using record counts, ranking completeness, aggregate performance
@@ -1328,3 +1333,102 @@ The ETL script uses a transaction to load the normalized entities.
 Validation constraints are evaluated before committing the
 transaction. Repeated execution against the same dataset avoids
 duplicate insertions.
+
+## 6. Application Features
+
+The screenshots follow the navigation bar from left to right. The links to live pages work while the application is running locally on port 3000.
+
+### 6.1 Home Dashboard
+
+[Open Home](http://localhost:3000/)
+
+Choose a publication to see the number of ranked systems, countries and hosting sites, together with total Rmax and processing cores. The performance chart tracks aggregate Rmax and Rpeak up to the selected publication. The remaining panels show segment distribution, the ten highest-ranked systems and the ten countries with the most ranked systems.
+
+![Home dashboard with publication totals, performance trends and leading systems](docs/screenshots/01-dashboard.png)
+
+### 6.2 Regional Performance
+
+[Open Regional Performance](http://localhost:3000/regional-performance)
+
+Filter by publication and region, then sort average Rmax from highest to lowest or lowest to highest. The table reports the number of systems and the minimum, average and maximum Rmax for each matching region and publication.
+
+With **All Publications** selected, the bar chart uses the latest matching publication. The trend chart shows how regional averages changed over time. A gap indicates that the region had no ranked systems in that publication.
+
+![Regional average Rmax and historical performance charts](docs/screenshots/02-regional-performance.png)
+
+### 6.3 Segment Distribution
+
+[Open Segments](http://localhost:3000/segment-distribution)
+
+Select a publication to see the leading segment, the number of active segments and the distribution of ranked systems. The table orders segments by system count and shows each segment's percentage of the list.
+
+**Previous** and **Change** compare counts with the immediately preceding publication. June 2018 is the earliest available list, so it has no previous comparison.
+
+![Segment counts, shares and changes from the previous publication](docs/screenshots/03-segment-distribution.png)
+
+### 6.4 Site Directory
+
+[Open Sites](http://localhost:3000/site-directory)
+
+Select a country and search by site name or Site ID. Each site appears once under its latest recorded name and segment. The table includes the number of distinct systems, the number of publications and the site's last appearance. Choose 10, 25, 50 or 100 rows per page.
+
+**How to read the counts.** A computer listed at the same site in five publications contributes one distinct system and five ranking appearances.
+
+![Site directory with country selection, site search and historical counts](docs/screenshots/04-site-directory.png)
+
+### 6.5 Country Analysis
+
+[Open Countries](http://localhost:3000/country-analysis)
+
+Select a country and publication. The table updates automatically and orders segments by the number of ranked systems. Each progress bar shows a segment's share of **that country's systems** in the selected publication. Percentages may differ slightly from a total of 100% because of rounding.
+
+A country with no entries in the selected publication produces an empty result. **Reset** clears both selections.
+
+![Segment counts and percentage shares for a selected country and publication](docs/screenshots/05-country-analysis.png)
+
+### 6.6 Ranking Explorer
+
+[Open Rankings](http://localhost:3000/ranking-explorer)
+
+Choose a publication and enter ranks between 1 and 500. Both endpoints are included. Enter the same number twice to find one rank. The table displays rank, System ID, full computer description, cores, Rmax and Rpeak.
+
+Expand a System ID to see its manufacturer, hosting site, segment and country. **View history** opens the selected system's historical records. Numbered pagination supports 10, 25, 50 or 100 rows per page.
+
+![Ranking Explorer with system specifications and expandable details](docs/screenshots/06-ranking-explorer.png)
+
+### 6.7 System History
+
+[Open History](http://localhost:3000/system-history)
+
+Search for or select a six-digit System ID from the 1,516 distinct systems. The page shows the latest recorded specifications, number of appearances, first appearance, best rank and last recorded rank.
+
+The ranking chart places rank 1 at the top. The performance chart tracks Rmax and Rpeak. The table compares each rank with the immediately preceding publication. An upward arrow indicates an improvement. A dash means that a comparison is unavailable. Chart gaps and **Not listed** identify publications in which the system did not appear.
+
+First and last appearances refer to the available publications. A missing entry does not establish that a system was decommissioned. A change in rank can also reflect changes in the competing systems, even when measured performance stays the same.
+
+![System History with ranking and performance trends across publications](docs/screenshots/07-system-history.png)
+
+### 6.8 Supercomputer Comparison
+
+[Open Compare](http://localhost:3000/compare)
+
+1. Choose a publication separately for Systems A and B.
+2. Use each System ID dropdown to select a record. Options are ordered by rank and show the ID, rank and manufacturer.
+3. Optionally select System C. Results appear automatically once two records are selected.
+4. Select any displayed system as the reference to recalculate the percentage differences.
+
+The same System ID can appear in different publications. Each publication and System ID pair can be selected only once. Changing one publication clears only its own System ID. **Reset** clears the entire comparison.
+
+The table compares recorded specifications and provides links to individual histories. Two bar charts compare Rmax and Rpeak, and total processing cores. The percentage below each numerical value for cores, Rmax and Rpeak uses the selected reference.
+
+**Relative difference** = (selected value − reference value) / reference value × 100%
+
+**Performance ratio** = Rmax / Rpeak × 100%
+
+For example, in November 2025, System 180307 recorded an Rmax of 1,809,000,000 TFlop/s. System 180047 recorded 1,353,000,000 TFlop/s. With 180307 as the reference, the second system's Rmax was **25.21% lower**.
+
+The performance ratio measures the share of theoretical peak performance achieved in the benchmark. It does not measure energy efficiency. The page flags ratios above 100% for the two [source records discussed in Section 5.2](#52-data-transformation-rules).
+
+![Supercomputer Comparison with a selectable reference and side-by-side specifications](docs/screenshots/08-supercomputer-comparison.png)
+
+[Back to Quick Start](#quick-start)

@@ -1334,6 +1334,20 @@ Validation constraints are evaluated before committing the
 transaction. Repeated execution against the same dataset avoids
 duplicate insertions.
 
+### 5.5 Application Database Permissions
+
+During initial setup, MySQL creates the `top500_reader` account using the settings in [compose.yaml](compose.yaml). After the ETL completes, [20-reader.sql](docker/20-reader.sql) restricts the application to read-only access to `top500_db`.
+
+```sql
+-- Remove the default privileges assigned during initialization.
+REVOKE ALL PRIVILEGES, GRANT OPTION
+FROM 'top500_reader'@'%';
+
+-- Allow the application to retrieve TOP500 information.
+GRANT SELECT
+ON top500_db.*
+TO 'top500_reader'@'%';
+
 ## 6. Application Features
 
 The screenshots follow the navigation bar from left to right. The links to live pages work while the application is running locally on port 3000.

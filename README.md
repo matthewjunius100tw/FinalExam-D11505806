@@ -1347,6 +1347,7 @@ FROM 'top500_reader'@'%';
 GRANT SELECT
 ON top500_db.*
 TO 'top500_reader'@'%';
+```
 
 ## 6. Application Features
 
